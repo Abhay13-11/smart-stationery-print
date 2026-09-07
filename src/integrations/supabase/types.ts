@@ -14,16 +14,426 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      activity_logs: {
+        Row: {
+          actor: string
+          created_at: string
+          details: Json | null
+          event: string
+          id: string
+          order_id: string | null
+        }
+        Insert: {
+          actor?: string
+          created_at?: string
+          details?: Json | null
+          event: string
+          id?: string
+          order_id?: string | null
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          details?: Json | null
+          event?: string
+          id?: string
+          order_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activity_logs_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "print_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          order_id: string
+          provider: string
+          provider_order_id: string | null
+          provider_payment_id: string | null
+          raw_payload: Json | null
+          status: string
+          verified_at: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          order_id: string
+          provider?: string
+          provider_order_id?: string | null
+          provider_payment_id?: string | null
+          raw_payload?: Json | null
+          status?: string
+          verified_at?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          order_id?: string
+          provider?: string
+          provider_order_id?: string | null
+          provider_payment_id?: string | null
+          raw_payload?: Json | null
+          status?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "print_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pricing_config: {
+        Row: {
+          color_mode: string
+          duplex: string
+          id: string
+          is_active: boolean
+          price_per_unit: number
+          updated_at: string
+        }
+        Insert: {
+          color_mode: string
+          duplex: string
+          id?: string
+          is_active?: boolean
+          price_per_unit: number
+          updated_at?: string
+        }
+        Update: {
+          color_mode?: string
+          duplex?: string
+          id?: string
+          is_active?: boolean
+          price_per_unit?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      print_files: {
+        Row: {
+          created_at: string
+          deleted_at: string | null
+          id: string
+          order_id: string | null
+          original_name: string
+          page_count: number
+          size_bytes: number
+          storage_path: string
+        }
+        Insert: {
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          order_id?: string | null
+          original_name: string
+          page_count: number
+          size_bytes: number
+          storage_path: string
+        }
+        Update: {
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          order_id?: string | null
+          original_name?: string
+          page_count?: number
+          size_bytes?: number
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "print_files_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "print_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      print_orders: {
+        Row: {
+          access_token: string
+          completed_at: string | null
+          created_at: string
+          currency: string
+          failed_at: string | null
+          failure_reason: string | null
+          id: string
+          order_number: string
+          paid_at: string | null
+          retry_count: number
+          started_at: string | null
+          status: string
+          total_amount: number
+        }
+        Insert: {
+          access_token?: string
+          completed_at?: string | null
+          created_at?: string
+          currency?: string
+          failed_at?: string | null
+          failure_reason?: string | null
+          id?: string
+          order_number: string
+          paid_at?: string | null
+          retry_count?: number
+          started_at?: string | null
+          status?: string
+          total_amount?: number
+        }
+        Update: {
+          access_token?: string
+          completed_at?: string | null
+          created_at?: string
+          currency?: string
+          failed_at?: string | null
+          failure_reason?: string | null
+          id?: string
+          order_number?: string
+          paid_at?: string | null
+          retry_count?: number
+          started_at?: string | null
+          status?: string
+          total_amount?: number
+        }
+        Relationships: []
+      }
+      print_queue: {
+        Row: {
+          attempts: number
+          completed_at: string | null
+          created_at: string
+          id: string
+          last_error: string | null
+          order_id: string
+          printer_id: string | null
+          processing_started_at: string | null
+          queue_number: number
+          status: string
+        }
+        Insert: {
+          attempts?: number
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          order_id: string
+          printer_id?: string | null
+          processing_started_at?: string | null
+          queue_number: number
+          status?: string
+        }
+        Update: {
+          attempts?: number
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          order_id?: string
+          printer_id?: string | null
+          processing_started_at?: string | null
+          queue_number?: number
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "print_queue_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "print_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "print_queue_printer_id_fkey"
+            columns: ["printer_id"]
+            isOneToOne: false
+            referencedRelation: "printers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      print_settings: {
+        Row: {
+          color_mode: string
+          copies: number
+          duplex: string
+          order_id: string
+          orientation: string
+          page_count: number
+          page_range: string
+          printable_pages: number
+        }
+        Insert: {
+          color_mode: string
+          copies: number
+          duplex: string
+          order_id: string
+          orientation: string
+          page_count: number
+          page_range?: string
+          printable_pages: number
+        }
+        Update: {
+          color_mode?: string
+          copies?: number
+          duplex?: string
+          order_id?: string
+          orientation?: string
+          page_count?: number
+          page_range?: string
+          printable_pages?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "print_settings_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "print_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      printers: {
+        Row: {
+          capabilities: Json
+          created_at: string
+          id: string
+          is_active: boolean
+          last_error: string | null
+          last_seen_at: string | null
+          location: string | null
+          mode: string
+          name: string
+          status: string
+        }
+        Insert: {
+          capabilities?: Json
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          last_error?: string | null
+          last_seen_at?: string | null
+          location?: string | null
+          mode?: string
+          name: string
+          status?: string
+        }
+        Update: {
+          capabilities?: Json
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          last_error?: string | null
+          last_seen_at?: string | null
+          location?: string | null
+          mode?: string
+          name?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      system_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_next_job: {
+        Args: { _printer_id: string }
+        Returns: {
+          color_mode: string
+          copies: number
+          duplex: string
+          order_id: string
+          order_number: string
+          orientation: string
+          page_range: string
+          queue_id: string
+          storage_path: string
+        }[]
+      }
+      confirm_payment_and_enqueue: {
+        Args: {
+          _order_id: string
+          _payload: Json
+          _provider: string
+          _provider_payment_id: string
+        }
+        Returns: {
+          order_number: string
+          queue_number: number
+          status: string
+        }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_staff: { Args: { _user_id: string }; Returns: boolean }
+      next_order_number: { Args: never; Returns: string }
+      queue_position: { Args: { _order_id: string }; Returns: number }
+      report_job_status: {
+        Args: { _error: string; _queue_id: string; _status: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "operator"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +560,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "operator"],
+    },
   },
 } as const
