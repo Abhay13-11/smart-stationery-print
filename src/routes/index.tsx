@@ -1,24 +1,122 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { Bolt, Lock, RefreshCcw, ArrowRight, Printer } from "lucide-react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Button } from "@/components/ui/button";
+import { getPrintConfig } from "@/lib/print.functions";
+import { formatMoney } from "@/lib/printing";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "SmartPrint — Print your documents without waiting" },
+      {
+        name: "description",
+        content:
+          "Scan, upload your PDF, choose print settings, pay online and collect your printout from the college stationery. No queue, no waiting.",
+      },
+      { property: "og:title", content: "SmartPrint — Print your documents without waiting" },
+      {
+        property: "og:description",
+        content: "Self-service college printing. Scan. Upload. Pay. Print.",
+      },
+    ],
+  }),
+  component: Landing,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Landing() {
+  const { data: config } = useQuery({ queryKey: ["print-config"], queryFn: () => getPrintConfig() });
+  const bw = config?.pricing.find((p) => p.color_mode === "BW" && p.duplex === "SINGLE");
+  const color = config?.pricing.find((p) => p.color_mode === "COLOR" && p.duplex === "SINGLE");
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      <section className="hero-gradient px-5 pb-14 pt-12 text-primary-foreground">
+        <div className="mx-auto max-w-2xl">
+          <div className="flex items-center gap-2">
+            <span className="flex size-9 items-center justify-center rounded-xl bg-primary-foreground/15">
+              <Printer className="size-5" />
+            </span>
+            <span className="font-display text-xl font-bold">SmartPrint</span>
+          </div>
+
+          <h1 className="mt-9 font-display text-4xl font-bold leading-tight sm:text-5xl">
+            Print your document in seconds.
+          </h1>
+          <p className="mt-3 max-w-md text-base text-primary-foreground/80">
+            Scan. Upload. Pay. Print. Your file goes straight to the stationery printer — no staff,
+            no waiting at the counter.
+          </p>
+
+          <Button asChild size="lg" className="mt-8 h-14 w-full rounded-2xl text-base font-semibold sm:w-auto sm:px-10">
+            <Link to="/print">
+              Start Printing <ArrowRight className="ml-1 size-5" />
+            </Link>
+          </Button>
+
+          <div className="mt-8 grid grid-cols-3 gap-3 text-center">
+            {[
+              { icon: Bolt, label: "Fast" },
+              { icon: Lock, label: "Secure" },
+              { icon: RefreshCcw, label: "Automatic" },
+            ].map(({ icon: Icon, label }) => (
+              <div key={label} className="rounded-2xl bg-primary-foreground/10 px-2 py-4">
+                <Icon className="mx-auto size-5" />
+                <p className="mt-2 text-sm font-medium">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-2xl px-5 py-10">
+        <h2 className="font-display text-lg font-semibold">How it works</h2>
+        <ol className="mt-4 space-y-3">
+          {[
+            "Upload your PDF from your phone.",
+            "Choose colour, sides, copies and page range.",
+            "See the exact price and pay online.",
+            "Get a queue number and watch your job print.",
+          ].map((step, index) => (
+            <li key={step} className="surface flex items-start gap-3 p-4">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground">
+                {index + 1}
+              </span>
+              <span className="text-sm">{step}</span>
+            </li>
+          ))}
+        </ol>
+
+        {bw && color ? (
+          <div className="surface mt-6 p-5">
+            <h3 className="font-display text-base font-semibold">Today's rates</h3>
+            <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+              <div className="rounded-xl bg-secondary p-3">
+                <p className="text-muted-foreground">Black &amp; White</p>
+                <p className="mt-1 font-display text-xl font-bold">
+                  {formatMoney(Number(bw.price_per_unit), config?.currency)}
+                  <span className="text-xs font-medium text-muted-foreground"> / page</span>
+                </p>
+              </div>
+              <div className="rounded-xl bg-secondary p-3">
+                <p className="text-muted-foreground">Colour</p>
+                <p className="mt-1 font-display text-xl font-bold">
+                  {formatMoney(Number(color.price_per_unit), config?.currency)}
+                  <span className="text-xs font-medium text-muted-foreground"> / page</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : null}
+
+        <p className="mt-8 text-center text-xs text-muted-foreground">
+          Stationery staff?{" "}
+          <Link to="/auth" className="font-medium text-primary underline-offset-2 hover:underline">
+            Admin login
+          </Link>
+        </p>
+      </section>
     </div>
   );
 }
