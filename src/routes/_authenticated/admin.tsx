@@ -23,7 +23,9 @@ export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminLayout,
 });
 
-const NAV = [
+type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean };
+
+const NAV: NavItem[] = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { to: "/admin/queue", label: "Print Queue", icon: ListOrdered },
   { to: "/admin/orders", label: "Orders", icon: Receipt },
@@ -32,7 +34,7 @@ const NAV = [
   { to: "/admin/settings", label: "Settings", icon: Settings },
   { to: "/admin/logs", label: "Logs", icon: ScrollText },
   { to: "/admin/qr", label: "QR Code", icon: QrCode },
-] as const;
+];
 
 function AdminLayout() {
   const navigate = useNavigate();
