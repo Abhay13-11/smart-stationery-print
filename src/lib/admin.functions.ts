@@ -81,7 +81,7 @@ export const getQueue = createServerFn({ method: "GET" })
     const { data } = await db
       .from("print_queue")
       .select(
-        "id, queue_number, status, attempts, last_error, created_at, order_id, print_orders(order_number, total_amount, created_at, status), ",
+        "id, queue_number, status, attempts, last_error, created_at, order_id, print_orders(order_number, total_amount, created_at, status)",
       )
       .order("queue_number", { ascending: true })
       .limit(200);
@@ -239,7 +239,7 @@ export const updateSettings = createServerFn({ method: "POST" })
       if (value === undefined) continue;
       await db.from("system_settings").update({ value, updated_at: new Date().toISOString() }).eq("key", key);
       if (key === "printer_mode") {
-        await db.from("printers").update({ mode: value }).eq("is_active", true);
+        await db.from("printers").update({ mode: String(value) }).eq("is_active", true);
       }
     }
     await logEvent(db, "SETTINGS_UPDATED", null, "ADMIN", data);
