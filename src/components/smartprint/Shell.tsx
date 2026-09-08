@@ -4,7 +4,13 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-export function StudentShell({ children, storeName }: { children: ReactNode; storeName?: string }) {
+export function StudentShell({
+  children,
+  storeName,
+}: {
+  children: ReactNode;
+  storeName?: string | undefined;
+}) {
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-20 border-b border-border bg-card/90 backdrop-blur">
