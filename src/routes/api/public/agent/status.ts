@@ -22,7 +22,7 @@ export const Route = createFileRoute("/api/public/agent/status")({
         const { error } = await supabaseAdmin.rpc("report_job_status", {
           _queue_id: body.queueId,
           _status: body.status!,
-          _error: body.error ?? null,
+          _error: body.error ?? "",
         });
         if (error) return jsonError(error.message, 500);
 
