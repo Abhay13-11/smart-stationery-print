@@ -16,7 +16,11 @@ import { Route as PrintRouteImport } from './routes/print'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as TTokenRouteImport } from './routes/t.$token'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authenticated/admin.logs'
+import { Route as AuthenticatedAdminPricingRouteImport } from './routes/_authenticated/admin.pricing'
+import { Route as AuthenticatedAdminPrinterRouteImport } from './routes/_authenticated/admin.printer'
 import { Route as AuthenticatedAdminQueueRouteImport } from './routes/_authenticated/admin.queue'
+import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
 import { Route as AuthenticatedAdminOrdersIndexRouteImport } from './routes/_authenticated/admin.orders.index'
 import { Route as AuthenticatedAdminOrdersOrderIdRouteImport } from './routes/_authenticated/admin.orders.$orderId'
 import { Route as ApiPublicAgentClaimRouteImport } from './routes/api/public/agent/claim'
@@ -57,11 +61,34 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminLogsRoute = AuthenticatedAdminLogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminPricingRoute =
+  AuthenticatedAdminPricingRouteImport.update({
+    id: '/pricing',
+    path: '/pricing',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPrinterRoute =
+  AuthenticatedAdminPrinterRouteImport.update({
+    id: '/printer',
+    path: '/printer',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminQueueRoute = AuthenticatedAdminQueueRouteImport.update({
   id: '/queue',
   path: '/queue',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminSettingsRoute =
+  AuthenticatedAdminSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminOrdersIndexRoute =
   AuthenticatedAdminOrdersIndexRouteImport.update({
     id: '/orders/',
@@ -96,7 +123,11 @@ export interface FileRoutesByFullPath {
   '/print': typeof PrintRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/t/$token': typeof TTokenRoute
+  '/admin/logs': typeof AuthenticatedAdminLogsRoute
+  '/admin/pricing': typeof AuthenticatedAdminPricingRoute
+  '/admin/printer': typeof AuthenticatedAdminPrinterRoute
   '/admin/queue': typeof AuthenticatedAdminQueueRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/orders/$orderId': typeof AuthenticatedAdminOrdersOrderIdRoute
   '/api/public/agent/claim': typeof ApiPublicAgentClaimRoute
@@ -109,7 +140,11 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/print': typeof PrintRoute
   '/t/$token': typeof TTokenRoute
+  '/admin/logs': typeof AuthenticatedAdminLogsRoute
+  '/admin/pricing': typeof AuthenticatedAdminPricingRoute
+  '/admin/printer': typeof AuthenticatedAdminPrinterRoute
   '/admin/queue': typeof AuthenticatedAdminQueueRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/orders/$orderId': typeof AuthenticatedAdminOrdersOrderIdRoute
   '/api/public/agent/claim': typeof ApiPublicAgentClaimRoute
@@ -125,7 +160,11 @@ export interface FileRoutesById {
   '/print': typeof PrintRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/t/$token': typeof TTokenRoute
+  '/_authenticated/admin/logs': typeof AuthenticatedAdminLogsRoute
+  '/_authenticated/admin/pricing': typeof AuthenticatedAdminPricingRoute
+  '/_authenticated/admin/printer': typeof AuthenticatedAdminPrinterRoute
   '/_authenticated/admin/queue': typeof AuthenticatedAdminQueueRoute
+  '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/orders/$orderId': typeof AuthenticatedAdminOrdersOrderIdRoute
   '/api/public/agent/claim': typeof ApiPublicAgentClaimRoute
@@ -141,7 +180,11 @@ export interface FileRouteTypes {
     | '/print'
     | '/admin'
     | '/t/$token'
+    | '/admin/logs'
+    | '/admin/pricing'
+    | '/admin/printer'
     | '/admin/queue'
+    | '/admin/settings'
     | '/admin/'
     | '/admin/orders/$orderId'
     | '/api/public/agent/claim'
@@ -154,7 +197,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/print'
     | '/t/$token'
+    | '/admin/logs'
+    | '/admin/pricing'
+    | '/admin/printer'
     | '/admin/queue'
+    | '/admin/settings'
     | '/admin'
     | '/admin/orders/$orderId'
     | '/api/public/agent/claim'
@@ -169,7 +216,11 @@ export interface FileRouteTypes {
     | '/print'
     | '/_authenticated/admin'
     | '/t/$token'
+    | '/_authenticated/admin/logs'
+    | '/_authenticated/admin/pricing'
+    | '/_authenticated/admin/printer'
     | '/_authenticated/admin/queue'
+    | '/_authenticated/admin/settings'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/orders/$orderId'
     | '/api/public/agent/claim'
@@ -240,11 +291,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/logs': {
+      id: '/_authenticated/admin/logs'
+      path: '/logs'
+      fullPath: '/admin/logs'
+      preLoaderRoute: typeof AuthenticatedAdminLogsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/pricing': {
+      id: '/_authenticated/admin/pricing'
+      path: '/pricing'
+      fullPath: '/admin/pricing'
+      preLoaderRoute: typeof AuthenticatedAdminPricingRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/printer': {
+      id: '/_authenticated/admin/printer'
+      path: '/printer'
+      fullPath: '/admin/printer'
+      preLoaderRoute: typeof AuthenticatedAdminPrinterRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/queue': {
       id: '/_authenticated/admin/queue'
       path: '/queue'
       fullPath: '/admin/queue'
       preLoaderRoute: typeof AuthenticatedAdminQueueRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/settings': {
+      id: '/_authenticated/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/orders/': {
@@ -286,14 +365,22 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminLogsRoute: typeof AuthenticatedAdminLogsRoute
+  AuthenticatedAdminPricingRoute: typeof AuthenticatedAdminPricingRoute
+  AuthenticatedAdminPrinterRoute: typeof AuthenticatedAdminPrinterRoute
   AuthenticatedAdminQueueRoute: typeof AuthenticatedAdminQueueRoute
+  AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminOrdersOrderIdRoute: typeof AuthenticatedAdminOrdersOrderIdRoute
   AuthenticatedAdminOrdersIndexRoute: typeof AuthenticatedAdminOrdersIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminLogsRoute: AuthenticatedAdminLogsRoute,
+  AuthenticatedAdminPricingRoute: AuthenticatedAdminPricingRoute,
+  AuthenticatedAdminPrinterRoute: AuthenticatedAdminPrinterRoute,
   AuthenticatedAdminQueueRoute: AuthenticatedAdminQueueRoute,
+  AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminOrdersOrderIdRoute: AuthenticatedAdminOrdersOrderIdRoute,
   AuthenticatedAdminOrdersIndexRoute: AuthenticatedAdminOrdersIndexRoute,

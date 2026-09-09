@@ -41,14 +41,14 @@ function SettingsPage() {
     mutationFn: () =>
       updateSettings({
         data: {
-          store_name: draft.store_name,
-          currency: draft.currency,
-          payment_mode: draft.payment_mode as "DEV" | "RAZORPAY",
-          max_file_mb: Number(draft.max_file_mb),
-          max_pages: Number(draft.max_pages),
-          max_copies: Number(draft.max_copies),
-          avg_job_seconds: Number(draft.avg_job_seconds),
-          file_retention_hours: Number(draft.file_retention_hours),
+          store_name: draft["store_name"],
+          currency: draft["currency"],
+          payment_mode: draft["payment_mode"] as "DEV" | "RAZORPAY",
+          max_file_mb: Number(draft["max_file_mb"]),
+          max_pages: Number(draft["max_pages"]),
+          max_copies: Number(draft["max_copies"]),
+          avg_job_seconds: Number(draft["avg_job_seconds"]),
+          file_retention_hours: Number(draft["file_retention_hours"]),
         },
       }),
     onSuccess: () => {
@@ -71,7 +71,7 @@ function SettingsPage() {
           <Input
             id="store_name"
             className="mt-1.5 h-11"
-            value={draft.store_name ?? ""}
+            value={draft["store_name"] ?? ""}
             onChange={(event) => setDraft((d) => ({ ...d, store_name: event.target.value }))}
           />
         </div>
@@ -80,7 +80,7 @@ function SettingsPage() {
           <Input
             id="currency"
             className="mt-1.5 h-11"
-            value={draft.currency ?? ""}
+            value={draft["currency"] ?? ""}
             onChange={(event) => setDraft((d) => ({ ...d, currency: event.target.value.toUpperCase() }))}
           />
         </div>
@@ -107,7 +107,7 @@ function SettingsPage() {
               <Button
                 key={mode}
                 type="button"
-                variant={draft.payment_mode === mode ? "default" : "outline"}
+                variant={draft["payment_mode"] === mode ? "default" : "outline"}
                 onClick={() => setDraft((d) => ({ ...d, payment_mode: mode }))}
               >
                 {mode === "DEV" ? "Test payments" : "Live UPI / Razorpay"}
