@@ -26,7 +26,7 @@ function Paper({ offset }: { offset: number }) {
 
     // slides out of the tray, then lifts and drifts away
     group.current.position.set(
-      0.15 + p * 1.9,
+      0.15 + p * 1.25,
       0.62 + Math.pow(p, 2.2) * 2.1,
       Math.sin(p * 3.1 + offset) * 0.35,
     );
@@ -206,7 +206,7 @@ function Scene() {
         />
       </Environment>
 
-      <group ref={rig} position={[0, -0.35, 0]}>
+      <group ref={rig} position={[-0.15, -0.2, 0]} scale={0.82}>
         <Float speed={1.4} rotationIntensity={0.18} floatIntensity={0.55}>
           <Printer />
           {pages.map((offset) => (
@@ -232,7 +232,7 @@ export default function PrinterScene() {
     <Canvas
       shadows
       dpr={[1, 1.8]}
-      camera={{ position: [0.4, 1.6, 6.2], fov: 42 }}
+      camera={{ position: [0.2, 1.5, 7.4], fov: 40 }}
       gl={{ antialias: true, alpha: true }}
     >
       <Suspense fallback={null}>

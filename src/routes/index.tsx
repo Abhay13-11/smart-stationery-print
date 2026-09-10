@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Bolt, Lock, RefreshCcw, ArrowRight, Printer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ClientScene } from "@/components/three/ClientScene";
 import { getPrintConfig } from "@/lib/print.functions";
 import { formatMoney } from "@/lib/printing";
 
@@ -32,41 +33,64 @@ function Landing() {
 
   return (
     <div className="min-h-screen bg-background">
-      <section className="hero-gradient px-5 pb-14 pt-12 text-primary-foreground">
-        <div className="mx-auto max-w-2xl">
+      <section className="hero-stage relative overflow-hidden px-5 pb-16 pt-10 text-primary-foreground">
+        {/* live 3D printer, runs behind the copy */}
+        <ClientScene className="pointer-events-none absolute inset-x-0 top-[42%] h-[58%] sm:left-auto sm:right-0 sm:top-0 sm:h-full sm:w-[52%]" />
+
+        <div className="relative mx-auto max-w-5xl">
           <div className="flex items-center gap-2">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-primary-foreground/15">
+            <span className="glass flex size-9 items-center justify-center rounded-xl">
               <Printer className="size-5" />
             </span>
             <span className="font-display text-xl font-bold">SmartPrint</span>
           </div>
 
-          <h1 className="mt-9 font-display text-4xl font-bold leading-tight sm:text-5xl">
-            Print your document in seconds.
-          </h1>
-          <p className="mt-3 max-w-md text-base text-primary-foreground/80">
-            Scan. Upload. Pay. Print. Your file goes straight to the stationery printer — no staff,
-            no waiting at the counter.
-          </p>
+          <div className="sm:max-w-lg">
+            <p className="rise-in mt-10 inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-1 text-xs font-medium">
+              <span className="size-1.5 animate-pulse rounded-full bg-accent" />
+              Live printer · fully automated
+            </p>
 
-          <Button asChild size="lg" className="mt-8 h-14 w-full rounded-2xl text-base font-semibold sm:w-auto sm:px-10">
-            <Link to="/print">
-              Start Printing <ArrowRight className="ml-1 size-5" />
-            </Link>
-          </Button>
+            <h1 className="rise-in mt-5 font-display text-[2.6rem] font-bold leading-[1.05] sm:text-6xl">
+              <span className="text-shine">Print in seconds.</span>
+              <br />
+              Zero queue.
+            </h1>
+            <p className="rise-in mt-4 max-w-md text-base text-primary-foreground/75">
+              Scan. Upload. Pay. Print. Your file flies straight to the stationery printer — no staff,
+              no waiting at the counter.
+            </p>
 
-          <div className="mt-8 grid grid-cols-3 gap-3 text-center">
-            {[
-              { icon: Bolt, label: "Fast" },
-              { icon: Lock, label: "Secure" },
-              { icon: RefreshCcw, label: "Automatic" },
-            ].map(({ icon: Icon, label }) => (
-              <div key={label} className="rounded-2xl bg-primary-foreground/10 px-2 py-4">
-                <Icon className="mx-auto size-5" />
-                <p className="mt-2 text-sm font-medium">{label}</p>
-              </div>
-            ))}
+            <Button
+              asChild
+              size="lg"
+              className="glow-ring rise-in mt-8 h-14 w-full rounded-2xl text-base font-semibold transition-transform hover:scale-[1.02] sm:w-auto sm:px-10"
+            >
+              <Link to="/print">
+                Start Printing <ArrowRight className="ml-1 size-5" />
+              </Link>
+            </Button>
+
+            <div className="mt-8 grid grid-cols-3 gap-3 text-center">
+              {[
+                { icon: Bolt, label: "Fast" },
+                { icon: Lock, label: "Secure" },
+                { icon: RefreshCcw, label: "Automatic" },
+              ].map(({ icon: Icon, label }, index) => (
+                <div
+                  key={label}
+                  className="glass float-soft px-2 py-4"
+                  style={{ animationDelay: `${index * 0.4}s` }}
+                >
+                  <Icon className="mx-auto size-5" />
+                  <p className="mt-2 text-sm font-medium">{label}</p>
+                </div>
+              ))}
+            </div>
           </div>
+
+          {/* keeps room for the 3D printer on phones */}
+          <div className="h-64 sm:hidden" />
         </div>
       </section>
 
