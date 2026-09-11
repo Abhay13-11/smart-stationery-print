@@ -52,6 +52,7 @@ function PrintFlow() {
     pageRange: "ALL",
   });
   const [customRange, setCustomRange] = useState(false);
+  const [copiesRaw, setCopiesRaw] = useState("1");
   const [order, setOrder] = useState<{ orderId: string; orderNumber: string; amount: number } | null>(null);
 
   const { data: config } = useQuery({ queryKey: ["print-config"], queryFn: () => getPrintConfig() });
@@ -219,11 +220,20 @@ function PrintFlow() {
                 id="copies"
                 inputMode="numeric"
                 className="mt-1.5 h-12"
-                value={options.copies}
+                value={copiesRaw}
                 onChange={(event) => {
-                  const value = Number(event.target.value.replace(/\D/g, "")) || 1;
+                  const raw = event.target.value.replace(/\D/g, "");
+                  setCopiesRaw(raw);
                   const max = config?.maxCopies ?? 20;
-                  setOptions((o) => ({ ...o, copies: Math.min(Math.max(value, 1), max) }));
+                  const value = Math.min(Math.max(Number(raw) || 1, 1), max);
+                  setOptions((o) => ({ ...o, copies: value }));
+                  if (raw && Number(raw) > max) setCopiesRaw(String(max));
+                }}
+                onBlur={() => {
+                  if (!copiesRaw) {
+                    setCopiesRaw("1");
+                    setOptions((o) => ({ ...o, copies: 1 }));
+                  }
                 }}
               />
               <p className="mt-1 text-xs text-muted-foreground">Maximum {config?.maxCopies ?? 20} copies.</p>
