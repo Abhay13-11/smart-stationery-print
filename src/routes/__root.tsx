@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -103,25 +104,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const isHome = useRouterState({ select: (state) => state.location.pathname === "/" });
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
-        <div className="pb-20">{children}</div>
-        <footer className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-end border-t border-border bg-card/95 px-4 py-2 text-card-foreground backdrop-blur print:static">
-          <div className="flex max-w-full items-center gap-3">
+        <div className={isHome ? "relative" : "relative pt-44 sm:pt-48"}>
+          <aside aria-label="Galgotia branding" className={`pointer-events-none absolute right-4 top-6 z-30 flex w-48 flex-col items-end gap-3 sm:right-8 sm:w-56 ${isHome ? "text-primary-foreground/65" : "text-muted-foreground"}`}>
             <img
               src={stationLogo.url}
-              alt="Station logo"
-              width={44}
-              height={44}
-              className="size-11 shrink-0 rounded-full object-contain"
+              alt="Galgotia logo"
+              width={136}
+              height={136}
+              className="size-28 shrink-0 rounded-full object-contain sm:size-32"
             />
-            <p className="text-xs font-medium">made by ARYAN SINGH CHAUHAN</p>
-          </div>
-        </footer>
+            <p className="text-right text-[10px] font-medium sm:text-xs">made by ARYAN SINGH CHAUHAN</p>
+          </aside>
+          {children}
+        </div>
         <Scripts />
       </body>
     </html>
