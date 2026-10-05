@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
+import stationLogo from "@/assets/station-logo.jpeg.asset.json";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -91,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -107,7 +108,19 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div className="pb-20">{children}</div>
+        <footer className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-end border-t border-border bg-card/95 px-4 py-2 text-card-foreground backdrop-blur print:static">
+          <div className="flex max-w-full items-center gap-3">
+            <img
+              src={stationLogo.url}
+              alt="Station logo"
+              width={44}
+              height={44}
+              className="size-11 shrink-0 rounded-full object-contain"
+            />
+            <p className="text-xs font-medium">made by ARYAN SINGH CHAUHAN</p>
+          </div>
+        </footer>
         <Scripts />
       </body>
     </html>

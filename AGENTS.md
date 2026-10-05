@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Render shared corner branding in the root shell so every page and error screen uses the same attribution, with bottom space reserved to prevent overlap.
