@@ -40,7 +40,7 @@ function Landing() {
         <ClientScene className="pointer-events-none absolute inset-x-0 top-[42%] h-[58%] sm:left-auto sm:right-0 sm:top-0 sm:h-full sm:w-[52%]" />
 
         <div className="relative mx-auto max-w-5xl">
-          <div className="flex items-center gap-2">
+          <div className="flex min-h-36 items-start gap-2">
             <span className="glass flex size-9 items-center justify-center rounded-xl">
               <Printer className="size-5" />
             </span>

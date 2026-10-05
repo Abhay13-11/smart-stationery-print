@@ -9,4 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Render shared corner branding in the root shell so every page and error screen uses the same attribution, with bottom space reserved to prevent overlap.
+- Render shared top-right branding in the root shell with route-aware text colours and reserved top space so pages and error screens share attribution without an overlay footer.
