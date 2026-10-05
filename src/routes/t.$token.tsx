@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/t/$token")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Your print order — SmartPrint" },
       { name: "description", content: "Track your queue position and printing status live." },
       { property: "og:title", content: "Your print order — SmartPrint" },

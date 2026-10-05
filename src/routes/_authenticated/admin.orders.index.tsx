@@ -9,6 +9,16 @@ import { formatMoney, ORDER_STATUS_LABEL } from "@/lib/printing";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/orders/")({
+  head: () => ({
+    meta: [
+      { title: "Manage orders — SmartPrint" },
+      { name: "description", content: "Search and manage orders at your SmartPrint station." },
+      { property: "og:title", content: "Manage orders — SmartPrint" },
+      { property: "og:description", content: "Search and manage orders at your SmartPrint station." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: OrdersPage,
 });
 

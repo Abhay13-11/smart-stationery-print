@@ -10,6 +10,16 @@ import { getPricing, updatePricing } from "@/lib/admin.functions";
 import { formatMoney } from "@/lib/printing";
 
 export const Route = createFileRoute("/_authenticated/admin/pricing")({
+  head: () => ({
+    meta: [
+      { title: "Print pricing — SmartPrint" },
+      { name: "description", content: "Manage SmartPrint colour and black-and-white printing rates." },
+      { property: "og:title", content: "Print pricing — SmartPrint" },
+      { property: "og:description", content: "Manage SmartPrint colour and black-and-white printing rates." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: PricingPage,
 });
 

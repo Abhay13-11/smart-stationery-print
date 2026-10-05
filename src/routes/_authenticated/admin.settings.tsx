@@ -10,6 +10,16 @@ import { Label } from "@/components/ui/label";
 import { getSettings, updateSettings } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({
+  head: () => ({
+    meta: [
+      { title: "Station settings — SmartPrint" },
+      { name: "description", content: "Configure your SmartPrint station settings." },
+      { property: "og:title", content: "Station settings — SmartPrint" },
+      { property: "og:description", content: "Configure your SmartPrint station settings." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: SettingsPage,
 });
 

@@ -11,6 +11,8 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Staff login — SmartPrint" },
       { name: "description", content: "Sign in to manage the SmartPrint queue, orders and pricing." },
       { property: "og:title", content: "Staff login — SmartPrint" },

@@ -5,6 +5,16 @@ import { Loader2 } from "lucide-react";
 import { getLogs } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/logs")({
+  head: () => ({
+    meta: [
+      { title: "Activity logs — SmartPrint" },
+      { name: "description", content: "Review SmartPrint station activity and order events." },
+      { property: "og:title", content: "Activity logs — SmartPrint" },
+      { property: "og:description", content: "Review SmartPrint station activity and order events." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: LogsPage,
 });
 

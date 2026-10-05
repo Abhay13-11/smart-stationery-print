@@ -6,6 +6,16 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/admin/qr")({
+  head: () => ({
+    meta: [
+      { title: "Counter QR code — SmartPrint" },
+      { name: "description", content: "Download your SmartPrint counter QR code." },
+      { property: "og:title", content: "Counter QR code — SmartPrint" },
+      { property: "og:description", content: "Download your SmartPrint counter QR code." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: QrPage,
 });
 
