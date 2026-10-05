@@ -112,7 +112,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         <div className={isHome ? "relative" : "relative pt-44 sm:pt-48"}>
-          <aside aria-label="Galgotia branding" className={`pointer-events-none absolute right-4 top-6 z-30 flex w-48 flex-col items-end gap-3 sm:right-8 sm:w-56 ${isHome ? "text-primary-foreground/65" : "text-muted-foreground"}`}>
+          <aside aria-label="Galgotia branding" className={`pointer-events-none absolute right-4 top-6 z-30 flex w-56 flex-col items-end gap-2 sm:right-8 sm:w-64 ${isHome ? "text-primary-foreground/65" : "text-muted-foreground"}`}>
             <img
               src={stationLogo.url}
               alt="Galgotia logo"
@@ -120,8 +120,13 @@ function RootShell({ children }: { children: ReactNode }) {
               height={136}
               className="size-28 shrink-0 rounded-full object-contain sm:size-32"
             />
-            <p className="text-right text-[10px] font-medium sm:text-xs">made by ARYAN SINGH CHAUHAN</p>
+            <p className="text-right text-[10px] font-semibold leading-tight sm:text-xs">
+              Galgotia College of Technology and Engineering
+            </p>
           </aside>
+          <p className={`pointer-events-none fixed bottom-3 right-4 z-40 text-[10px] font-medium sm:bottom-4 sm:right-8 sm:text-xs ${isHome ? "text-primary-foreground/65" : "text-muted-foreground"}`}>
+            made by ARYAN SINGH CHAUHAN
+          </p>
           {children}
         </div>
         <Scripts />
