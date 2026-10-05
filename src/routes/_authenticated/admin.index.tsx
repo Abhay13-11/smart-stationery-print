@@ -9,6 +9,16 @@ import { formatMoney } from "@/lib/printing";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
+  head: () => ({
+    meta: [
+      { title: "Station overview — SmartPrint" },
+      { name: "description", content: "Monitor SmartPrint orders, revenue and queue activity." },
+      { property: "og:title", content: "Station overview — SmartPrint" },
+      { property: "og:description", content: "Monitor SmartPrint orders, revenue and queue activity." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Overview,
 });
 

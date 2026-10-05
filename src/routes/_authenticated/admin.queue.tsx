@@ -9,6 +9,16 @@ import { formatMoney } from "@/lib/printing";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/queue")({
+  head: () => ({
+    meta: [
+      { title: "Print queue — SmartPrint" },
+      { name: "description", content: "Manage the live SmartPrint FIFO print queue." },
+      { property: "og:title", content: "Print queue — SmartPrint" },
+      { property: "og:description", content: "Manage the live SmartPrint FIFO print queue." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: QueuePage,
 });
 

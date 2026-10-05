@@ -8,6 +8,16 @@ import { getPrinters, getSettings, updateSettings } from "@/lib/admin.functions"
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/printer")({
+  head: () => ({
+    meta: [
+      { title: "Printer management — SmartPrint" },
+      { name: "description", content: "Monitor and configure your SmartPrint station printer." },
+      { property: "og:title", content: "Printer management — SmartPrint" },
+      { property: "og:description", content: "Monitor and configure your SmartPrint station printer." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: PrinterPage,
 });
 

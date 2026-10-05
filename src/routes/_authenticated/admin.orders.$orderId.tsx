@@ -6,6 +6,16 @@ import { getOrderDetail } from "@/lib/admin.functions";
 import { formatMoney, ORDER_STATUS_LABEL } from "@/lib/printing";
 
 export const Route = createFileRoute("/_authenticated/admin/orders/$orderId")({
+  head: () => ({
+    meta: [
+      { title: "Order details — SmartPrint" },
+      { name: "description", content: "Review a SmartPrint order, document settings and payment history." },
+      { property: "og:title", content: "Order details — SmartPrint" },
+      { property: "og:description", content: "Review a SmartPrint order, document settings and payment history." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: OrderDetail,
 });
 

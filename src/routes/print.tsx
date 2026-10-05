@@ -23,6 +23,8 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/print")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Upload & print a document — SmartPrint" },
       { name: "description", content: "Upload your PDF, choose print settings, see the price and pay." },
       { property: "og:title", content: "Upload & print a document — SmartPrint" },
