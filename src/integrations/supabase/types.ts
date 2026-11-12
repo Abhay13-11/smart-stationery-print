@@ -179,6 +179,7 @@ export type Database = {
           started_at: string | null
           status: string
           total_amount: number
+          user_id: string | null
         }
         Insert: {
           access_token?: string
@@ -194,6 +195,7 @@ export type Database = {
           started_at?: string | null
           status?: string
           total_amount?: number
+          user_id?: string | null
         }
         Update: {
           access_token?: string
@@ -209,6 +211,7 @@ export type Database = {
           started_at?: string | null
           status?: string
           total_amount?: number
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -385,6 +388,432 @@ export type Database = {
         }
         Relationships: []
       }
+      user_profiles: {
+        Row: {
+          id: string
+          email: string
+          full_name: string | null
+          phone: string | null
+          student_id: string | null
+          department: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          email: string
+          full_name?: string | null
+          phone?: string | null
+          student_id?: string | null
+          department?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          email?: string
+          full_name?: string | null
+          phone?: string | null
+          student_id?: string | null
+          department?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      stationery_categories: {
+        Row: {
+          id: string
+          name: string
+          slug: string
+          description: string | null
+          icon: string | null
+          display_order: number
+          is_active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          slug: string
+          description?: string | null
+          icon?: string | null
+          display_order?: number
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          slug?: string
+          description?: string | null
+          icon?: string | null
+          display_order?: number
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      stationery_products: {
+        Row: {
+          id: string
+          category_id: string | null
+          name: string
+          slug: string
+          description: string | null
+          sku: string | null
+          base_price: number
+          image_url: string | null
+          stock_quantity: number
+          low_stock_threshold: number
+          is_active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          category_id?: string | null
+          name: string
+          slug: string
+          description?: string | null
+          sku?: string | null
+          base_price: number
+          image_url?: string | null
+          stock_quantity?: number
+          low_stock_threshold?: number
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          category_id?: string | null
+          name?: string
+          slug?: string
+          description?: string | null
+          sku?: string | null
+          base_price?: number
+          image_url?: string | null
+          stock_quantity?: number
+          low_stock_threshold?: number
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      product_variants: {
+        Row: {
+          id: string
+          product_id: string
+          title: string
+          sku: string | null
+          price: number
+          stock_quantity: number
+          is_active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          product_id: string
+          title: string
+          sku?: string | null
+          price: number
+          stock_quantity?: number
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          product_id?: string
+          title?: string
+          sku?: string | null
+          price?: number
+          stock_quantity?: number
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      inventory_transactions: {
+        Row: {
+          id: string
+          product_id: string
+          variant_id: string | null
+          change_type: string
+          quantity_change: number
+          previous_stock: number
+          new_stock: number
+          reason: string | null
+          actor_id: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          product_id: string
+          variant_id?: string | null
+          change_type: string
+          quantity_change: number
+          previous_stock: number
+          new_stock: number
+          reason?: string | null
+          actor_id?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          product_id?: string
+          variant_id?: string | null
+          change_type?: string
+          quantity_change?: number
+          previous_stock?: number
+          new_stock?: number
+          reason?: string | null
+          actor_id?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      stationery_orders: {
+        Row: {
+          id: string
+          order_number: string
+          user_id: string | null
+          access_token: string
+          customer_name: string
+          customer_phone: string | null
+          customer_email: string | null
+          status: string
+          subtotal: number
+          tax_amount: number
+          total_amount: number
+          currency: string
+          pickup_notes: string | null
+          paid_at: string | null
+          completed_at: string | null
+          cancelled_at: string | null
+          cancel_reason: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          order_number: string
+          user_id?: string | null
+          access_token?: string
+          customer_name: string
+          customer_phone?: string | null
+          customer_email?: string | null
+          status?: string
+          subtotal?: number
+          tax_amount?: number
+          total_amount?: number
+          currency?: string
+          pickup_notes?: string | null
+          paid_at?: string | null
+          completed_at?: string | null
+          cancelled_at?: string | null
+          cancel_reason?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          order_number?: string
+          user_id?: string | null
+          access_token?: string
+          customer_name?: string
+          customer_phone?: string | null
+          customer_email?: string | null
+          status?: string
+          subtotal?: number
+          tax_amount?: number
+          total_amount?: number
+          currency?: string
+          pickup_notes?: string | null
+          paid_at?: string | null
+          completed_at?: string | null
+          cancelled_at?: string | null
+          cancel_reason?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      stationery_order_items: {
+        Row: {
+          id: string
+          order_id: string
+          product_id: string
+          variant_id: string | null
+          product_name: string
+          variant_title: string | null
+          unit_price: number
+          quantity: number
+          total_price: number
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          order_id: string
+          product_id: string
+          variant_id?: string | null
+          product_name: string
+          variant_title?: string | null
+          unit_price: number
+          quantity: number
+          total_price: number
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          order_id?: string
+          product_id?: string
+          variant_id?: string | null
+          product_name?: string
+          variant_title?: string | null
+          unit_price?: number
+          quantity?: number
+          total_price?: number
+          created_at?: string
+        }
+        Relationships: []
+      }
+      order_status_history: {
+        Row: {
+          id: string
+          order_type: string
+          order_id: string
+          previous_status: string | null
+          new_status: string
+          actor: string
+          actor_id: string | null
+          notes: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          order_type: string
+          order_id: string
+          previous_status?: string | null
+          new_status: string
+          actor?: string
+          actor_id?: string | null
+          notes?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          order_type?: string
+          order_id?: string
+          previous_status?: string | null
+          new_status?: string
+          actor?: string
+          actor_id?: string | null
+          notes?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      payment_webhooks: {
+        Row: {
+          id: string
+          provider: string
+          event_id: string
+          event_type: string
+          payload: Json
+          processed: boolean
+          error: string | null
+          created_at: string
+          processed_at: string | null
+        }
+        Insert: {
+          id?: string
+          provider?: string
+          event_id: string
+          event_type: string
+          payload: Json
+          processed?: boolean
+          error?: string | null
+          created_at?: string
+          processed_at?: string | null
+        }
+        Update: {
+          id?: string
+          provider?: string
+          event_id?: string
+          event_type?: string
+          payload?: Json
+          processed?: boolean
+          error?: string | null
+          created_at?: string
+          processed_at?: string | null
+        }
+        Relationships: []
+      }
+      printer_heartbeats: {
+        Row: {
+          id: string
+          printer_id: string
+          status: string
+          details: Json | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          printer_id: string
+          status: string
+          details?: Json | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          printer_id?: string
+          status?: string
+          details?: Json | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          id: string
+          user_id: string | null
+          title: string
+          message: string
+          type: string
+          link: string | null
+          is_read: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string | null
+          title: string
+          message: string
+          type?: string
+          link?: string | null
+          is_read?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string | null
+          title?: string
+          message?: string
+          type?: string
+          link?: string | null
+          is_read?: boolean
+          created_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -431,9 +860,51 @@ export type Database = {
         Args: { _error: string; _queue_id: string; _status: string }
         Returns: undefined
       }
+      create_stationery_order: {
+        Args: {
+          _user_id: string | null
+          _customer_name: string
+          _customer_phone: string
+          _customer_email: string
+          _items: Json
+          _pickup_notes: string
+        }
+        Returns: {
+          order_id: string
+          order_number: string
+          access_token: string
+          total_amount: number
+          currency: string
+        }[]
+      }
+      confirm_stationery_payment: {
+        Args: {
+          _order_id: string
+          _provider: string
+          _provider_payment_id: string
+          _payload: Json
+        }
+        Returns: {
+          order_number: string
+          status: string
+        }[]
+      }
+      confirm_counter_payment: {
+        Args: {
+          _order_type: string
+          _order_id: string
+          _staff_id: string
+          _notes: string
+        }
+        Returns: {
+          order_number: string
+          new_status: string
+        }[]
+      }
+      next_stationery_order_number: { Args: never; Returns: string }
     }
     Enums: {
-      app_role: "admin" | "operator"
+      app_role: "admin" | "operator" | "student"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -561,7 +1032,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "operator"],
+      app_role: ["admin", "operator", "student"],
     },
   },
 } as const

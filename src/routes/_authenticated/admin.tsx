@@ -11,6 +11,8 @@ import {
   QrCode,
   LogOut,
   Loader2,
+  ShoppingBag,
+  Package,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -28,9 +30,11 @@ type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; exact?
 const NAV: NavItem[] = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { to: "/admin/queue", label: "Print Queue", icon: ListOrdered },
-  { to: "/admin/orders", label: "Orders", icon: Receipt },
+  { to: "/admin/orders", label: "Print Orders", icon: Receipt },
+  { to: "/admin/stationery", label: "Stationery Orders", icon: ShoppingBag },
+  { to: "/admin/inventory", label: "Inventory & Stock", icon: Package },
   { to: "/admin/pricing", label: "Pricing", icon: IndianRupee },
-  { to: "/admin/printer", label: "Printer", icon: Printer },
+  { to: "/admin/printer", label: "Printer & Diagnostics", icon: Printer },
   { to: "/admin/settings", label: "Settings", icon: Settings },
   { to: "/admin/logs", label: "Logs", icon: ScrollText },
   { to: "/admin/qr", label: "QR Code", icon: QrCode },

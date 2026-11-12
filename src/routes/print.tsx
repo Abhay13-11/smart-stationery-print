@@ -78,7 +78,8 @@ function PrintFlow() {
   const place = useMutation({
     mutationFn: async () => {
       if (!file) throw new Error("Please upload a document first.");
-      return createOrder({ data: { fileId: file.fileId, options } });
+      const { data: authData } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+      return createOrder({ data: { fileId: file.fileId, options, userId: authData.user?.id || null } });
     },
     onSuccess: (result) => {
       setOrder({ orderId: result.orderId, orderNumber: result.orderNumber, amount: result.amount });
@@ -91,6 +92,52 @@ function PrintFlow() {
     mutationFn: async () => {
       if (!order) throw new Error("No order to pay for.");
       return payWithTestPayment({ data: { orderId: order.orderId } });
+    },
+    onSuccess: (result) => navigate({ to: "/t/$token", params: { token: result.accessToken } }),
+    onError: (error) => toast.error(friendly(error)),
+  });
+
+  const payRazorpay = useMutation({
+    mutationFn: async () => {
+      if (!order) throw new Error("No order to pay for.");
+      const { initiatePrintRazorpay, verifyPrintRazorpay } = await import("@/lib/print.functions");
+      const rzpData = await initiatePrintRazorpay({ data: { orderId: order.orderId } });
+
+      return new Promise<{ accessToken: string }>((resolve, reject) => {
+        const options = {
+          key: rzpData.keyId,
+          amount: rzpData.amount,
+          currency: rzpData.currency,
+          name: config?.storeName || "SmartPrint",
+          description: `Print Order ${rzpData.orderNumber}`,
+          order_id: rzpData.razorpayOrderId,
+          handler: async (response: any) => {
+            try {
+              const verified = await verifyPrintRazorpay({
+                data: {
+                  orderId: order.orderId,
+                  razorpayOrderId: response.razorpay_order_id,
+                  razorpayPaymentId: response.razorpay_payment_id,
+                  razorpaySignature: response.razorpay_signature,
+                },
+              });
+              resolve(verified as any);
+            } catch (vErr) {
+              reject(vErr);
+            }
+          },
+          theme: { color: "#2563eb" },
+        };
+
+        if (typeof (window as any).Razorpay === "undefined") {
+          reject(new Error("Razorpay SDK not loaded. Please ensure you are connected to the internet."));
+          return;
+        }
+
+        const rzp = new (window as any).Razorpay(options);
+        rzp.on("payment.failed", (resp: any) => reject(new Error(resp.error?.description || "Payment failed")));
+        rzp.open();
+      });
     },
     onSuccess: (result) => navigate({ to: "/t/$token", params: { token: result.accessToken } }),
     onError: (error) => toast.error(friendly(error)),
@@ -324,28 +371,31 @@ function PrintFlow() {
             </span>
           </div>
 
-          {config?.paymentMode === "DEV" ? (
-            <>
-              <Button
-                className="mt-5 h-14 w-full rounded-2xl text-base font-semibold"
-                disabled={pay.isPending}
-                onClick={() => pay.mutate()}
-              >
-                {pay.isPending ? <Loader2 className="size-5 animate-spin" /> : "Test Payment"}
-              </Button>
-              <p className="mt-2 text-center text-xs text-muted-foreground">
-                The store is in test mode — no money is charged.
-              </p>
-            </>
-          ) : (
-            <div className="mt-5 rounded-xl bg-secondary p-4 text-sm">
-              <p className="font-medium">UPI payment</p>
-              <p className="mt-1 text-muted-foreground">
-                Live payments are enabled. Complete the UPI payment at the counter terminal; your order is
-                confirmed only after the payment is verified.
-              </p>
-            </div>
-          )}
+          <div className="mt-5 space-y-3">
+            {config?.paymentMode === "DEV" && (
+              <>
+                <Button
+                  className="h-14 w-full rounded-2xl text-base font-semibold"
+                  disabled={pay.isPending}
+                  onClick={() => pay.mutate()}
+                >
+                  {pay.isPending ? <Loader2 className="size-5 animate-spin" /> : "Test Payment (Dev Simulator)"}
+                </Button>
+                <p className="text-center text-xs text-muted-foreground">
+                  Test mode enabled — confirms payment and immediately enqueues print job.
+                </p>
+              </>
+            )}
+
+            <Button
+              variant={config?.paymentMode === "DEV" ? "outline" : "default"}
+              className="h-14 w-full rounded-2xl text-base font-semibold"
+              disabled={payRazorpay.isPending}
+              onClick={() => payRazorpay.mutate()}
+            >
+              {payRazorpay.isPending ? <Loader2 className="size-5 animate-spin" /> : "Pay via Razorpay / UPI"}
+            </Button>
+          </div>
         </section>
       ) : null}
     </StudentShell>

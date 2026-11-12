@@ -13,20 +13,27 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as PrintRouteImport } from './routes/print'
+import { Route as StudentRouteImport } from './routes/student'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as SoTokenRouteImport } from './routes/so.$token'
+import { Route as StationeryIndexRouteImport } from './routes/stationery.index'
+import { Route as StationeryCheckoutRouteImport } from './routes/stationery.checkout'
 import { Route as TTokenRouteImport } from './routes/t.$token'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminInventoryRouteImport } from './routes/_authenticated/admin.inventory'
 import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authenticated/admin.logs'
 import { Route as AuthenticatedAdminPricingRouteImport } from './routes/_authenticated/admin.pricing'
 import { Route as AuthenticatedAdminPrinterRouteImport } from './routes/_authenticated/admin.printer'
 import { Route as AuthenticatedAdminQrRouteImport } from './routes/_authenticated/admin.qr'
 import { Route as AuthenticatedAdminQueueRouteImport } from './routes/_authenticated/admin.queue'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
+import { Route as AuthenticatedAdminStationeryRouteImport } from './routes/_authenticated/admin.stationery'
 import { Route as AuthenticatedAdminOrdersIndexRouteImport } from './routes/_authenticated/admin.orders.index'
 import { Route as AuthenticatedAdminOrdersOrderIdRouteImport } from './routes/_authenticated/admin.orders.$orderId'
 import { Route as ApiPublicAgentClaimRouteImport } from './routes/api/public/agent/claim'
 import { Route as ApiPublicAgentHeartbeatRouteImport } from './routes/api/public/agent/heartbeat'
 import { Route as ApiPublicAgentStatusRouteImport } from './routes/api/public/agent/status'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,10 +54,30 @@ const PrintRoute = PrintRouteImport.update({
   path: '/print',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudentRoute = StudentRouteImport.update({
+  id: '/student',
+  path: '/student',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const SoTokenRoute = SoTokenRouteImport.update({
+  id: '/so/$token',
+  path: '/so/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StationeryIndexRoute = StationeryIndexRouteImport.update({
+  id: '/stationery/',
+  path: '/stationery/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StationeryCheckoutRoute = StationeryCheckoutRouteImport.update({
+  id: '/stationery/checkout',
+  path: '/stationery/checkout',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const TTokenRoute = TTokenRouteImport.update({
   id: '/t/$token',
@@ -62,6 +89,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminInventoryRoute =
+  AuthenticatedAdminInventoryRouteImport.update({
+    id: '/inventory',
+    path: '/inventory',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminLogsRoute = AuthenticatedAdminLogsRouteImport.update({
   id: '/logs',
   path: '/logs',
@@ -95,6 +128,12 @@ const AuthenticatedAdminSettingsRoute =
     path: '/settings',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminStationeryRoute =
+  AuthenticatedAdminStationeryRouteImport.update({
+    id: '/stationery',
+    path: '/stationery',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminOrdersIndexRoute =
   AuthenticatedAdminOrdersIndexRouteImport.update({
     id: '/orders/',
@@ -122,42 +161,62 @@ const ApiPublicAgentStatusRoute = ApiPublicAgentStatusRouteImport.update({
   path: '/api/public/agent/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/print': typeof PrintRoute
+  '/student': typeof StudentRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/so/$token': typeof SoTokenRoute
+  '/stationery/checkout': typeof StationeryCheckoutRoute
   '/t/$token': typeof TTokenRoute
+  '/stationery/': typeof StationeryIndexRoute
+  '/admin/inventory': typeof AuthenticatedAdminInventoryRoute
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/admin/pricing': typeof AuthenticatedAdminPricingRoute
   '/admin/printer': typeof AuthenticatedAdminPrinterRoute
   '/admin/qr': typeof AuthenticatedAdminQrRoute
   '/admin/queue': typeof AuthenticatedAdminQueueRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/stationery': typeof AuthenticatedAdminStationeryRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/orders/$orderId': typeof AuthenticatedAdminOrdersOrderIdRoute
   '/api/public/agent/claim': typeof ApiPublicAgentClaimRoute
   '/api/public/agent/heartbeat': typeof ApiPublicAgentHeartbeatRoute
   '/api/public/agent/status': typeof ApiPublicAgentStatusRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/admin/orders/': typeof AuthenticatedAdminOrdersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/print': typeof PrintRoute
+  '/student': typeof StudentRoute
+  '/so/$token': typeof SoTokenRoute
+  '/stationery/checkout': typeof StationeryCheckoutRoute
   '/t/$token': typeof TTokenRoute
+  '/stationery': typeof StationeryIndexRoute
+  '/admin/inventory': typeof AuthenticatedAdminInventoryRoute
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/admin/pricing': typeof AuthenticatedAdminPricingRoute
   '/admin/printer': typeof AuthenticatedAdminPrinterRoute
   '/admin/qr': typeof AuthenticatedAdminQrRoute
   '/admin/queue': typeof AuthenticatedAdminQueueRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/stationery': typeof AuthenticatedAdminStationeryRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/orders/$orderId': typeof AuthenticatedAdminOrdersOrderIdRoute
   '/api/public/agent/claim': typeof ApiPublicAgentClaimRoute
   '/api/public/agent/heartbeat': typeof ApiPublicAgentHeartbeatRoute
   '/api/public/agent/status': typeof ApiPublicAgentStatusRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/admin/orders': typeof AuthenticatedAdminOrdersIndexRoute
 }
 export interface FileRoutesById {
@@ -166,19 +225,26 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/print': typeof PrintRoute
+  '/student': typeof StudentRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/so/$token': typeof SoTokenRoute
+  '/stationery/checkout': typeof StationeryCheckoutRoute
   '/t/$token': typeof TTokenRoute
+  '/stationery/': typeof StationeryIndexRoute
+  '/_authenticated/admin/inventory': typeof AuthenticatedAdminInventoryRoute
   '/_authenticated/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/_authenticated/admin/pricing': typeof AuthenticatedAdminPricingRoute
   '/_authenticated/admin/printer': typeof AuthenticatedAdminPrinterRoute
   '/_authenticated/admin/qr': typeof AuthenticatedAdminQrRoute
   '/_authenticated/admin/queue': typeof AuthenticatedAdminQueueRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/_authenticated/admin/stationery': typeof AuthenticatedAdminStationeryRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/orders/$orderId': typeof AuthenticatedAdminOrdersOrderIdRoute
   '/api/public/agent/claim': typeof ApiPublicAgentClaimRoute
   '/api/public/agent/heartbeat': typeof ApiPublicAgentHeartbeatRoute
   '/api/public/agent/status': typeof ApiPublicAgentStatusRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/_authenticated/admin/orders/': typeof AuthenticatedAdminOrdersIndexRoute
 }
 export interface FileRouteTypes {
@@ -187,37 +253,51 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/print'
+    | '/student'
     | '/admin'
+    | '/so/$token'
+    | '/stationery/checkout'
     | '/t/$token'
+    | '/stationery/'
+    | '/admin/inventory'
     | '/admin/logs'
     | '/admin/pricing'
     | '/admin/printer'
     | '/admin/qr'
     | '/admin/queue'
     | '/admin/settings'
+    | '/admin/stationery'
     | '/admin/'
     | '/admin/orders/$orderId'
     | '/api/public/agent/claim'
     | '/api/public/agent/heartbeat'
     | '/api/public/agent/status'
+    | '/api/public/payments/webhook'
     | '/admin/orders/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/print'
+    | '/student'
+    | '/so/$token'
+    | '/stationery/checkout'
     | '/t/$token'
+    | '/stationery'
+    | '/admin/inventory'
     | '/admin/logs'
     | '/admin/pricing'
     | '/admin/printer'
     | '/admin/qr'
     | '/admin/queue'
     | '/admin/settings'
+    | '/admin/stationery'
     | '/admin'
     | '/admin/orders/$orderId'
     | '/api/public/agent/claim'
     | '/api/public/agent/heartbeat'
     | '/api/public/agent/status'
+    | '/api/public/payments/webhook'
     | '/admin/orders'
   id:
     | '__root__'
@@ -225,19 +305,26 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/print'
+    | '/student'
     | '/_authenticated/admin'
+    | '/so/$token'
+    | '/stationery/checkout'
     | '/t/$token'
+    | '/stationery/'
+    | '/_authenticated/admin/inventory'
     | '/_authenticated/admin/logs'
     | '/_authenticated/admin/pricing'
     | '/_authenticated/admin/printer'
     | '/_authenticated/admin/qr'
     | '/_authenticated/admin/queue'
     | '/_authenticated/admin/settings'
+    | '/_authenticated/admin/stationery'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/orders/$orderId'
     | '/api/public/agent/claim'
     | '/api/public/agent/heartbeat'
     | '/api/public/agent/status'
+    | '/api/public/payments/webhook'
     | '/_authenticated/admin/orders/'
   fileRoutesById: FileRoutesById
 }
@@ -246,10 +333,15 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   PrintRoute: typeof PrintRoute
+  StudentRoute: typeof StudentRoute
+  SoTokenRoute: typeof SoTokenRoute
+  StationeryCheckoutRoute: typeof StationeryCheckoutRoute
   TTokenRoute: typeof TTokenRoute
+  StationeryIndexRoute: typeof StationeryIndexRoute
   ApiPublicAgentClaimRoute: typeof ApiPublicAgentClaimRoute
   ApiPublicAgentHeartbeatRoute: typeof ApiPublicAgentHeartbeatRoute
   ApiPublicAgentStatusRoute: typeof ApiPublicAgentStatusRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -282,12 +374,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrintRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/student': {
+      id: '/student'
+      path: '/student'
+      fullPath: '/student'
+      preLoaderRoute: typeof StudentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/so/$token': {
+      id: '/so/$token'
+      path: '/so/$token'
+      fullPath: '/so/$token'
+      preLoaderRoute: typeof SoTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stationery/': {
+      id: '/stationery/'
+      path: '/stationery'
+      fullPath: '/stationery/'
+      preLoaderRoute: typeof StationeryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stationery/checkout': {
+      id: '/stationery/checkout'
+      path: '/stationery/checkout'
+      fullPath: '/stationery/checkout'
+      preLoaderRoute: typeof StationeryCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/t/$token': {
       id: '/t/$token'
@@ -301,6 +421,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/inventory': {
+      id: '/_authenticated/admin/inventory'
+      path: '/inventory'
+      fullPath: '/admin/inventory'
+      preLoaderRoute: typeof AuthenticatedAdminInventoryRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/logs': {
@@ -345,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/stationery': {
+      id: '/_authenticated/admin/stationery'
+      path: '/stationery'
+      fullPath: '/admin/stationery'
+      preLoaderRoute: typeof AuthenticatedAdminStationeryRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/orders/': {
       id: '/_authenticated/admin/orders/'
       path: '/orders'
@@ -380,28 +514,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAgentStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminInventoryRoute: typeof AuthenticatedAdminInventoryRoute
   AuthenticatedAdminLogsRoute: typeof AuthenticatedAdminLogsRoute
   AuthenticatedAdminPricingRoute: typeof AuthenticatedAdminPricingRoute
   AuthenticatedAdminPrinterRoute: typeof AuthenticatedAdminPrinterRoute
   AuthenticatedAdminQrRoute: typeof AuthenticatedAdminQrRoute
   AuthenticatedAdminQueueRoute: typeof AuthenticatedAdminQueueRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminStationeryRoute: typeof AuthenticatedAdminStationeryRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminOrdersOrderIdRoute: typeof AuthenticatedAdminOrdersOrderIdRoute
   AuthenticatedAdminOrdersIndexRoute: typeof AuthenticatedAdminOrdersIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminInventoryRoute: AuthenticatedAdminInventoryRoute,
   AuthenticatedAdminLogsRoute: AuthenticatedAdminLogsRoute,
   AuthenticatedAdminPricingRoute: AuthenticatedAdminPricingRoute,
   AuthenticatedAdminPrinterRoute: AuthenticatedAdminPrinterRoute,
   AuthenticatedAdminQrRoute: AuthenticatedAdminQrRoute,
   AuthenticatedAdminQueueRoute: AuthenticatedAdminQueueRoute,
   AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+  AuthenticatedAdminStationeryRoute: AuthenticatedAdminStationeryRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminOrdersOrderIdRoute: AuthenticatedAdminOrdersOrderIdRoute,
   AuthenticatedAdminOrdersIndexRoute: AuthenticatedAdminOrdersIndexRoute,
@@ -426,10 +571,15 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   PrintRoute: PrintRoute,
+  StudentRoute: StudentRoute,
+  SoTokenRoute: SoTokenRoute,
+  StationeryCheckoutRoute: StationeryCheckoutRoute,
   TTokenRoute: TTokenRoute,
+  StationeryIndexRoute: StationeryIndexRoute,
   ApiPublicAgentClaimRoute: ApiPublicAgentClaimRoute,
   ApiPublicAgentHeartbeatRoute: ApiPublicAgentHeartbeatRoute,
   ApiPublicAgentStatusRoute: ApiPublicAgentStatusRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

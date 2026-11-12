@@ -39,6 +39,13 @@ export const Route = createFileRoute("/api/public/agent/heartbeat")({
           })
           .eq("id", printer.id);
 
+        // Record heartbeat history for printer diagnostics
+        await supabaseAdmin.from("printer_heartbeats").insert({
+          printer_id: printer.id,
+          status,
+          details: body.error ? { error: body.error } : null,
+        });
+
         const settings = await loadSettings(supabaseAdmin);
         return Response.json({
           printerId: printer.id,

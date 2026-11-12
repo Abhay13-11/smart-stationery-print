@@ -11,19 +11,27 @@ export type AppSettings = {
   printer_mode: "MOCK" | "REAL";
   queue_paused: boolean;
   payment_mode: "DEV" | "RAZORPAY";
+  store_phone: string;
+  store_email: string;
+  store_address: string;
+  business_hours: string;
 };
 
 const DEFAULTS: AppSettings = {
-  store_name: "SmartPrint",
+  store_name: "Campus Smart Stationery & Print",
   currency: "INR",
-  max_file_mb: 20,
-  max_pages: 200,
-  max_copies: 20,
-  avg_job_seconds: 60,
-  file_retention_hours: 6,
+  max_file_mb: 25,
+  max_pages: 300,
+  max_copies: 25,
+  avg_job_seconds: 45,
+  file_retention_hours: 12,
   printer_mode: "MOCK",
   queue_paused: false,
   payment_mode: "DEV",
+  store_phone: "+91 9876543210",
+  store_email: "stationery@campusprint.internal",
+  store_address: "Ground Floor, Near Central Library",
+  business_hours: "Monday - Saturday: 8:30 AM - 7:30 PM",
 };
 
 export async function loadSettings(client: SupabaseClient): Promise<AppSettings> {

@@ -174,8 +174,8 @@ export const quoteOrder = createServerFn({ method: "POST" })
   });
 
 export const createOrder = createServerFn({ method: "POST" })
-  .inputValidator((data: { fileId: string; options: PrintOptions }) =>
-    z.object({ fileId: z.string().uuid(), options: optionsSchema }).parse(data),
+  .inputValidator((data: { fileId: string; options: PrintOptions; userId?: string | null }) =>
+    z.object({ fileId: z.string().uuid(), options: optionsSchema, userId: z.string().uuid().nullable().optional() }).parse(data),
   )
   .handler(async ({ data }) => {
     const options = data.options as PrintOptions;
@@ -192,6 +192,7 @@ export const createOrder = createServerFn({ method: "POST" })
         status: "PAYMENT_PENDING",
         total_amount: quote.total,
         currency: settings.currency,
+        user_id: data.userId || null,
       })
       .select("id, order_number, access_token, total_amount, currency, status")
       .single();
@@ -256,6 +257,87 @@ export const payWithTestPayment = createServerFn({ method: "POST" })
     if (error) throw new Error("Payment could not be verified. Please try again.");
 
     return { accessToken: order.access_token as string };
+  });
+
+/** Initialize Razorpay checkout for a print order. */
+export const initiatePrintRazorpay = createServerFn({ method: "POST" })
+  .inputValidator((data: { orderId: string }) => z.object({ orderId: z.string().uuid() }).parse(data))
+  .handler(async ({ data }) => {
+    const db = await admin();
+    const { data: order } = await db
+      .from("print_orders")
+      .select("id, order_number, total_amount, currency")
+      .eq("id", data.orderId)
+      .maybeSingle();
+
+    if (!order) throw new Error("Order not found.");
+
+    const { getRazorpayCredentials, createRazorpayOrder } = await import("./payment.server");
+    const { keyId, isConfigured } = getRazorpayCredentials();
+    if (!isConfigured || !keyId) {
+      throw new Error("Razorpay is not configured on this server yet. Contact administrator.");
+    }
+
+    const rzpOrder = await createRazorpayOrder(Number(order.total_amount), order.order_number, {
+      order_type: "PRINT",
+      order_id: order.id,
+    });
+
+    if (!rzpOrder) throw new Error("Failed to initialize Razorpay payment.");
+
+    return {
+      keyId,
+      razorpayOrderId: rzpOrder.id,
+      amount: rzpOrder.amount,
+      currency: rzpOrder.currency,
+      orderNumber: order.order_number,
+    };
+  });
+
+/** Verify client Razorpay signature and enqueue print job atomically. */
+export const verifyPrintRazorpay = createServerFn({ method: "POST" })
+  .inputValidator((data: {
+    orderId: string;
+    razorpayOrderId: string;
+    razorpayPaymentId: string;
+    razorpaySignature: string;
+  }) =>
+    z
+      .object({
+        orderId: z.string().uuid(),
+        razorpayOrderId: z.string().min(1),
+        razorpayPaymentId: z.string().min(1),
+        razorpaySignature: z.string().min(1),
+      })
+      .parse(data),
+  )
+  .handler(async ({ data }) => {
+    const db = await admin();
+    const { getRazorpayCredentials, verifyRazorpaySignature, confirmPrintPayment } = await import("./payment.server");
+    const { keySecret } = getRazorpayCredentials();
+    if (!keySecret) throw new Error("Razorpay secret is not configured.");
+
+    const isValid = verifyRazorpaySignature(
+      data.razorpayOrderId,
+      data.razorpayPaymentId,
+      data.razorpaySignature,
+      keySecret,
+    );
+
+    if (!isValid) throw new Error("Invalid payment signature. Verification failed.");
+
+    await confirmPrintPayment(db, data.orderId, "RAZORPAY", data.razorpayPaymentId, {
+      razorpay_order_id: data.razorpayOrderId,
+      razorpay_payment_id: data.razorpayPaymentId,
+    });
+
+    const { data: order } = await db
+      .from("print_orders")
+      .select("access_token")
+      .eq("id", data.orderId)
+      .maybeSingle();
+
+    return { accessToken: order?.access_token };
   });
 
 export const getOrderByToken = createServerFn({ method: "POST" })

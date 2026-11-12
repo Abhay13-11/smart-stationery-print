@@ -63,15 +63,28 @@ function Landing() {
               no waiting at the counter.
             </p>
 
-            <Button
-              asChild
-              size="lg"
-              className="glow-ring rise-in mt-8 h-14 w-full rounded-2xl text-base font-semibold transition-transform hover:scale-[1.02] sm:w-auto sm:px-10"
-            >
-              <Link to="/print">
-                Start Printing <ArrowRight className="ml-1 size-5" />
-              </Link>
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-3 mt-8">
+              <Button
+                asChild
+                size="lg"
+                className="glow-ring rise-in h-14 rounded-2xl text-base font-semibold transition-transform hover:scale-[1.02] px-8"
+              >
+                <Link to="/print">
+                  Start Printing <ArrowRight className="ml-1 size-5" />
+                </Link>
+              </Button>
+
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="rise-in h-14 rounded-2xl text-base font-semibold bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/20 px-8"
+              >
+                <Link to="/stationery">
+                  Stationery Store
+                </Link>
+              </Button>
+            </div>
 
             <div className="mt-8 grid grid-cols-3 gap-3 text-center">
               {[

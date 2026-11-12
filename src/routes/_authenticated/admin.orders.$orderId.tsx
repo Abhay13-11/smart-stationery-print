@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft, Loader2, DollarSign } from "lucide-react";
+import { toast } from "sonner";
 
-import { getOrderDetail } from "@/lib/admin.functions";
+import { Button } from "@/components/ui/button";
+import { getOrderDetail, confirmCounterCashPayment } from "@/lib/admin.functions";
 import { formatMoney, ORDER_STATUS_LABEL } from "@/lib/printing";
 
 export const Route = createFileRoute("/_authenticated/admin/orders/$orderId")({
@@ -27,6 +29,24 @@ function OrderDetail() {
     refetchInterval: 8000,
   });
 
+  const queryClient = useQueryClient();
+  const acceptCash = useMutation({
+    mutationFn: async () => {
+      return confirmCounterCashPayment({
+        data: {
+          orderType: "PRINT",
+          orderId,
+          notes: "Cash accepted at counter",
+        },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-order", orderId] });
+      toast.success("Cash payment confirmed! Job enqueued.");
+    },
+    onError: (err: any) => toast.error(err.message || "Failed to confirm payment"),
+  });
+
   if (isLoading) return <Loader2 className="size-6 animate-spin text-primary" />;
   if (error || !data) return <p className="text-sm text-destructive">Order not found.</p>;
 
@@ -37,7 +57,19 @@ function OrderDetail() {
       <Link to="/admin/orders" className="inline-flex items-center gap-1 text-sm text-muted-foreground">
         <ArrowLeft className="size-4" /> Back to orders
       </Link>
-      <h1 className="font-display text-2xl font-bold">{order.order_number}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="font-display text-2xl font-bold">{order.order_number}</h1>
+        {order.status === "PAYMENT_PENDING" && (
+          <Button
+            size="sm"
+            onClick={() => acceptCash.mutate()}
+            disabled={acceptCash.isPending}
+            className="rounded-xl font-semibold gap-1.5"
+          >
+            <DollarSign className="size-4" /> Accept Cash Payment
+          </Button>
+        )}
+      </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="surface p-5">

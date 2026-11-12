@@ -12,23 +12,19 @@ import { getSettings, updateSettings } from "@/lib/admin.functions";
 export const Route = createFileRoute("/_authenticated/admin/settings")({
   head: () => ({
     meta: [
-      { title: "Station settings — SmartPrint" },
-      { name: "description", content: "Configure your SmartPrint station settings." },
-      { property: "og:title", content: "Station settings — SmartPrint" },
-      { property: "og:description", content: "Configure your SmartPrint station settings." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Station Settings — SmartPrint" },
+      { name: "description", content: "Configure your SmartPrint station and shop settings." },
     ],
   }),
   component: SettingsPage,
 });
 
 const NUMERIC_FIELDS = [
-  { key: "max_file_mb", label: "Maximum PDF size (MB)" },
+  { key: "max_file_mb", label: "Maximum PDF upload size (MB)" },
   { key: "max_pages", label: "Maximum pages per document" },
-  { key: "max_copies", label: "Maximum copies" },
-  { key: "avg_job_seconds", label: "Average print time per job (seconds)" },
-  { key: "file_retention_hours", label: "Delete files after (hours)" },
+  { key: "max_copies", label: "Maximum copies allowed per order" },
+  { key: "avg_job_seconds", label: "Average print time per job (for queue ETA in seconds)" },
+  { key: "file_retention_hours", label: "Auto-delete completed uploaded PDFs after (hours)" },
 ] as const;
 
 function SettingsPage() {
@@ -39,10 +35,14 @@ function SettingsPage() {
   useEffect(() => {
     if (data) {
       setDraft({
-        store_name: String(data.store_name),
-        currency: String(data.currency),
-        payment_mode: String(data.payment_mode),
-        ...Object.fromEntries(NUMERIC_FIELDS.map((f) => [f.key, String((data as any)[f.key])])),
+        store_name: String(data.store_name || ""),
+        currency: String(data.currency || "INR"),
+        payment_mode: String(data.payment_mode || "DEV"),
+        store_phone: String(data.store_phone || ""),
+        store_email: String(data.store_email || ""),
+        store_address: String(data.store_address || ""),
+        business_hours: String(data.business_hours || ""),
+        ...Object.fromEntries(NUMERIC_FIELDS.map((f) => [f.key, String((data as any)[f.key] ?? "")])),
       });
     }
   }, [data]);
@@ -54,6 +54,10 @@ function SettingsPage() {
           store_name: draft["store_name"],
           currency: draft["currency"],
           payment_mode: draft["payment_mode"] as "DEV" | "RAZORPAY",
+          store_phone: draft["store_phone"],
+          store_email: draft["store_email"],
+          store_address: draft["store_address"],
+          business_hours: draft["business_hours"],
           max_file_mb: Number(draft["max_file_mb"]),
           max_pages: Number(draft["max_pages"]),
           max_copies: Number(draft["max_copies"]),
@@ -64,7 +68,7 @@ function SettingsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-settings"] });
       queryClient.invalidateQueries({ queryKey: ["print-config"] });
-      toast.success("Settings saved.");
+      toast.success("Settings saved successfully.");
     },
     onError: (error) => toast.error(error instanceof Error ? error.message : "Could not save settings."),
   });
@@ -72,24 +76,79 @@ function SettingsPage() {
   if (isLoading) return <Loader2 className="size-6 animate-spin text-primary" />;
 
   return (
-    <div className="max-w-2xl space-y-4">
-      <h1 className="font-display text-2xl font-bold">Settings</h1>
+    <div className="max-w-2xl space-y-6">
+      <div>
+        <h1 className="font-display text-2xl font-bold">Store &amp; System Settings</h1>
+        <p className="text-sm text-muted-foreground">
+          Configure business details, printing limits, retention policies, and payment modes.
+        </p>
+      </div>
 
-      <div className="surface space-y-4 p-5">
+      <div className="surface space-y-4 p-6 rounded-2xl border border-border">
+        <h2 className="font-display text-base font-bold">Shop Information</h2>
+
         <div>
-          <Label htmlFor="store_name">Store name</Label>
+          <Label htmlFor="store_name">Store / Brand Name</Label>
           <Input
             id="store_name"
-            className="mt-1.5 h-11"
+            className="mt-1.5 h-11 rounded-xl"
             value={draft["store_name"] ?? ""}
             onChange={(event) => setDraft((d) => ({ ...d, store_name: event.target.value }))}
           />
         </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <Label htmlFor="store_phone">Store Phone Number</Label>
+            <Input
+              id="store_phone"
+              className="mt-1.5 h-11 rounded-xl"
+              value={draft["store_phone"] ?? ""}
+              onChange={(event) => setDraft((d) => ({ ...d, store_phone: event.target.value }))}
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="store_email">Store Contact Email</Label>
+            <Input
+              id="store_email"
+              type="email"
+              className="mt-1.5 h-11 rounded-xl"
+              value={draft["store_email"] ?? ""}
+              onChange={(event) => setDraft((d) => ({ ...d, store_email: event.target.value }))}
+            />
+          </div>
+        </div>
+
         <div>
-          <Label htmlFor="currency">Currency code</Label>
+          <Label htmlFor="store_address">Stationery Counter / Pickup Location</Label>
+          <Input
+            id="store_address"
+            className="mt-1.5 h-11 rounded-xl"
+            value={draft["store_address"] ?? ""}
+            onChange={(event) => setDraft((d) => ({ ...d, store_address: event.target.value }))}
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="business_hours">Business Hours</Label>
+          <Input
+            id="business_hours"
+            className="mt-1.5 h-11 rounded-xl"
+            value={draft["business_hours"] ?? ""}
+            onChange={(event) => setDraft((d) => ({ ...d, business_hours: event.target.value }))}
+          />
+        </div>
+      </div>
+
+      <div className="surface space-y-4 p-6 rounded-2xl border border-border">
+        <h2 className="font-display text-base font-bold">Printing Limits &amp; Privacy</h2>
+
+        <div>
+          <Label htmlFor="currency">Currency Code</Label>
           <Input
             id="currency"
-            className="mt-1.5 h-11"
+            className="mt-1.5 h-11 rounded-xl"
             value={draft["currency"] ?? ""}
             onChange={(event) => setDraft((d) => ({ ...d, currency: event.target.value.toUpperCase() }))}
           />
@@ -100,37 +159,43 @@ function SettingsPage() {
             <Label htmlFor={field.key}>{field.label}</Label>
             <Input
               id={field.key}
-              inputMode="numeric"
-              className="mt-1.5 h-11"
+              type="number"
+              className="mt-1.5 h-11 rounded-xl"
               value={draft[field.key] ?? ""}
-              onChange={(event) =>
-                setDraft((d) => ({ ...d, [field.key]: event.target.value.replace(/\D/g, "") }))
-              }
+              onChange={(event) => setDraft((d) => ({ ...d, [field.key]: event.target.value }))}
             />
           </div>
         ))}
+      </div>
+
+      <div className="surface space-y-4 p-6 rounded-2xl border border-border">
+        <h2 className="font-display text-base font-bold">Payment Configuration</h2>
 
         <div>
-          <Label>Payment mode</Label>
-          <div className="mt-1.5 flex gap-2">
-            {(["DEV", "RAZORPAY"] as const).map((mode) => (
-              <Button
-                key={mode}
-                type="button"
-                variant={draft["payment_mode"] === mode ? "default" : "outline"}
-                onClick={() => setDraft((d) => ({ ...d, payment_mode: mode }))}
-              >
-                {mode === "DEV" ? "Test payments" : "Live UPI / Razorpay"}
-              </Button>
-            ))}
-          </div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Live mode requires the payment keys to be configured before students can pay.
+          <Label htmlFor="payment_mode">Payment Mode</Label>
+          <select
+            id="payment_mode"
+            className="mt-1.5 w-full rounded-xl border border-input bg-card p-2.5 text-sm font-medium"
+            value={draft["payment_mode"] ?? "DEV"}
+            onChange={(event) => setDraft((d) => ({ ...d, payment_mode: event.target.value }))}
+          >
+            <option value="DEV">DEV Mode (Instant Test Payment Simulator)</option>
+            <option value="RAZORPAY">Live Razorpay Payment Gateway</option>
+          </select>
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            In DEV mode, students can test the entire workflow with simulated payments. In Razorpay mode, real payments
+            are processed through the credentials specified in your server environment variables.
           </p>
         </div>
+      </div>
 
-        <Button className="h-12 w-full rounded-xl" disabled={save.isPending} onClick={() => save.mutate()}>
-          {save.isPending ? <Loader2 className="size-5 animate-spin" /> : "Save settings"}
+      <div className="flex justify-end">
+        <Button
+          onClick={() => save.mutate()}
+          disabled={save.isPending}
+          className="rounded-xl px-8 h-11 font-semibold"
+        >
+          {save.isPending ? "Saving..." : "Save All Settings"}
         </Button>
       </div>
     </div>
