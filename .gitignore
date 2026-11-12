@@ -30,3 +30,38 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Print Agent
+print-agent/temp/
+print-agent/tmp/
+print-agent/logs/
+print-agent/*.log
+
+# Runtime and temporary files
+*.pid
+*.pid.lock
+*.tmp
+*.bak
+
+# Test artifacts
+coverage/
+playwright-report/
+test-results/
+.nyc_output/
+
+# Certificates and private keys
+*.key
+*.p12
+*.pfx
+
+# Deployment
+.vercel/
+.netlify/
