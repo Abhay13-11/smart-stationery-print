@@ -1,1485 +1,519 @@
-# Smart Print Station
+<div align="center">
 
-Build a complete, production-style MVP web application called Smart Automated Print Station for a college stationery.
+# 🖨️ SmartPrint — Smart Automated Print Station
 
-The purpose of this application is to automate the complete printing process so that a student can scan a QR code, upload a PDF, select printing options, see the exact price, pay online, enter a FIFO print queue, and have the document automatically printed through the stationery's connected printer without manual operator intervention.
+### **Scan. Upload. Pay. Print.**
 
-IMPORTANT:
-Do NOT build only a static UI or demo screens.
-Build the complete working application architecture, database, authentication, validation, pricing logic, order management, queue management, admin dashboard, payment-ready flow, and print-agent integration layer.
+A self-service printing system for the college stationery at
+**Galgotia College of Technology and Engineering**.
+Students scan a QR code, upload a PDF, choose print options, pay, and the document
+prints automatically in strict first-come-first-served order — no WhatsApp, no email, no waiting at the counter.
 
-The application must be mobile-first because most students will open it by scanning a QR code on their phone.
+**Live app:** https://smart-stationery-print.lovable.app
 
-==================================================
+*made by **ARYAN SINGH CHAUHAN***
 
-PRODUCT NAME
-==================================================
+</div>
 
-SmartPrint — College Self-Service Printing System
+---
 
-Tagline:
-"Scan. Upload. Pay. Print."
+## 📑 Table of contents
 
-==================================================
-2. PRIMARY GOAL
+1. [What SmartPrint does](#-what-smartprint-does)
+2. [Features](#-features)
+3. [How it works (architecture)](#-how-it-works-architecture)
+4. [Tech stack](#-tech-stack)
+5. [Project structure](#-project-structure)
+6. [Student guide — how to print](#-student-guide--how-to-print)
+7. [Admin guide — login & dashboard](#-admin-guide--login--dashboard)
+8. [Connecting a real printer from a laptop / counter PC](#-connecting-a-real-printer-from-a-laptop--counter-pc)
+9. [Pricing rules](#-pricing-rules)
+10. [Order & queue lifecycle](#-order--queue-lifecycle)
+11. [Print agent API reference](#-print-agent-api-reference)
+12. [Database overview](#-database-overview)
+13. [Security & privacy](#-security--privacy)
+14. [Running the web app locally (developers)](#-running-the-web-app-locally-developers)
+15. [Troubleshooting](#-troubleshooting)
+16. [Roadmap / known limitations](#-roadmap--known-limitations)
+17. [Credits](#-credits)
 
-Replace the current manual workflow:
+---
 
-Student → Email/WhatsApp → Stationery Staff → Find File → Modify Settings → Print → Collect
+## 🎯 What SmartPrint does
 
-with:
+**Old way**
 
-Student → QR Scan → Upload PDF → Select Options → Pay → FIFO Queue → Automatic Print → Collect
-
-The stationery should require minimal human intervention.
-
-==================================================
-3. USER TYPES
-
-There are two main roles:
-
-A. STUDENT
-B. ADMIN / STATIONERY OPERATOR
-
-There should be no complicated student registration in the MVP.
-
-Student should be able to use the printing service quickly through a QR code.
-
-Admin should have secure login.
-
-==================================================
-4. TECHNOLOGY STACK
-
-Use a simple, low-cost architecture.
-
-Frontend:
-
-React
-
-TypeScript
-
-Tailwind CSS
-
-Responsive mobile-first UI
-
-Backend / Database:
-
-Supabase
-
-Supabase PostgreSQL
-
-Supabase Storage
-
-Supabase Authentication for admin
-
-Do not introduce unnecessary infrastructure.
-
-The MVP should be designed to run with minimum hosting cost.
-
-==================================================
-5. MAIN STUDENT FLOW
-
-Create the following exact flow:
-
-STEP 1:
-Student scans a QR code placed at the stationery.
-
-STEP 2:
-Open the SmartPrint mobile web application.
-
-STEP 3:
-Landing page displays:
-
-"Print your document in seconds."
-
-Buttons:
-
-Start Printing
-
-Also show:
-
-Fast
-
-Secure
-
-Automatic
-
-STEP 4:
-Student clicks "Start Printing".
-
-STEP 5:
-Show document upload screen.
-
-Allow:
-
-PDF only
-
-Maximum file size configurable
-
-Display selected filename
-
-Display PDF page count after upload
-
-Remove / replace file option
-
-Reject:
-
-Non-PDF files
-
-Oversized files
-
-Empty files
-
-Corrupted files if detectable
-
-STEP 6:
-After upload, display PRINT SETTINGS.
-
-Settings:
-
-Page orientation:
-
-Portrait
-
-Landscape
-
-Color:
-
-Black & White
-
-Color
-
-Sides:
-
-Single-sided
-
-Double-sided
-
-Copies:
-
-Number input
-
-Minimum 1
-
-Configurable maximum
-
-Page range:
-
-All pages
-
-Custom page range
-
-Example:
-1-5, 8, 10-12
-
-Validate page ranges properly.
-
-STEP 7:
-PRICE CALCULATION
-
-Show a live price summary.
-
-Example:
-
-Pages: 10
-Copies: 2
-Color: B&W
-Sides: Single-sided
-
-Total: ₹40
-
-Pricing must NOT be hardcoded in the frontend.
-
-Create configurable pricing in the database.
-
-Example pricing table:
-
-B&W single-side = ₹2/page
-Color single-side = ₹10/page
-B&W double-side = configurable
-Color double-side = configurable
-
-Admin should be able to change pricing.
-
-The system must automatically calculate the final cost.
-
-Pricing formula should consider:
-
-Number of printable pages
-
-Copies
-
-Color/B&W
-
-Single/double-sided
-
-If double-sided pricing is different, handle it correctly using configurable pricing.
-
-STEP 8:
-ORDER SUMMARY
-
-Display:
-
-Document
-Pages
-Copies
-Orientation
-Color
-Sides
-Final Amount
-
-Button:
-
-"Proceed to Payment"
-
-STEP 9:
-PAYMENT
-
-Create a payment-ready architecture.
-
-Primary intended payment method:
-UPI / Razorpay
-
-Do not mark an order as paid merely because the user clicked a button.
-
-Payment confirmation must come from verified backend/payment response or webhook.
-
-For local development, also create a DEVELOPMENT MODE payment simulator so the complete application can be tested without real money.
-
-Development payment flow:
-
-"Test Payment"
-
-→ Payment Success
-
-Production flow:
-
-Razorpay Checkout
-→ Payment verification
-→ Order becomes PAID
-
-STEP 10:
-AFTER SUCCESSFUL PAYMENT
-
-Generate:
-
-Order ID
-
-Queue number
-
-Timestamp
-
-Example:
-
-Order ID: SP-20260907-00124
-Queue Position: 7
-
-Show:
-
-"Payment successful"
-
-"Your document has been added to the print queue."
-
-Display:
-
-Queue position
-
-Estimated wait time
-
-Order status
-
-==================================================
-6. FIFO QUEUE SYSTEM
-
-THIS IS A CRITICAL REQUIREMENT.
-
-All paid print jobs must follow FIFO:
-
-First In → First Out
-
-Example:
-
-Job 101 → Rahul → 10:01 AM
-Job 102 → Abhay → 10:02 AM
-Job 103 → Aman → 10:03 AM
-
-Print order must always be:
-
-101
-102
-103
-
-Do NOT allow random processing.
-
-Queue ordering should be based on successful payment confirmation timestamp or server-side queue sequence number.
-
-Create a queue system with statuses:
-
-PENDING
-PROCESSING
-PRINTING
-COMPLETED
-FAILED
-CANCELLED
-
-Recommended lifecycle:
-
-PAYMENT_PENDING
-→ PAID
-→ QUEUED
-→ PROCESSING
-→ PRINTING
-→ COMPLETED
-
-Failure:
-
-PRINTING
-→ FAILED
-
-Create retry capability for failed jobs.
-
-==================================================
-7. CONCURRENT USERS
-
-The system must support many students using the system at the same time.
-
-Example:
-
-50 students upload documents within a few minutes.
-
-The backend must:
-
-create separate orders
-
-assign unique IDs
-
-avoid duplicate jobs
-
-maintain FIFO ordering
-
-avoid race conditions
-
-Do NOT trust frontend timestamps for ordering.
-
-Use server-side timestamps and/or atomic queue sequence numbers.
-
-==================================================
-8. PRINT JOB DATABASE
-
-Create a proper database schema.
-
-Suggested tables:
-
-users
-admins
-print_orders
-print_files
-print_settings
-payments
-print_queue
-printers
-system_settings
-activity_logs
-
-Important print_order fields:
-
-id
-order_number
-status
-created_at
-paid_at
-started_at
-completed_at
-failed_at
-total_amount
-retry_count
-
-Important print_settings fields:
-
-order_id
-orientation
-color_mode
-duplex
-copies
-page_range
-page_count
-
-Important queue fields:
-
-id
-order_id
-queue_number
-status
-created_at
-processing_started_at
-completed_at
-
-==================================================
-9. DOCUMENT STORAGE
-
-Store uploaded PDFs securely using Supabase Storage.
-
-Do NOT make uploaded PDFs publicly accessible.
-
-Use secure access policies.
-
-Each print order should have its own file reference.
-
-Use random/unique file names.
-
-Example:
-
-orders/{order_id}/document.pdf
-
-Implement automatic deletion policy.
-
-After a configurable retention period, files should be deleted.
-
-Default:
-Delete shortly after successful completion or after a limited retention window.
-
-This is important for privacy and storage cost.
-
-==================================================
-10. SECURITY
-
-Implement:
-
-PDF-only validation
-
-Maximum file size
-
-Maximum page count
-
-Secure storage
-
-Signed URLs / secure file access
-
-No public file listing
-
-Admin authentication
-
-Role-based access
-
-Payment verification
-
-Server-side price calculation
-
-Server-side order validation
-
-Rate limiting strategy / abuse protection
-
-Do not expose secrets in frontend
-
-Never trust:
-
-frontend price
-
-frontend payment success
-
-frontend queue position
-
-frontend order status
-
-Recalculate important values server-side.
-
-==================================================
-11. STUDENT ORDER TRACKING
-
-After payment, student should see an order tracking page.
-
-Statuses:
-
-Payment Processing
-Payment Successful
-Queued
-Printing
-Completed
-Failed
-
-Example UI:
-
-Order #SP-000124
-
-✓ Payment Successful
-✓ Added to Queue
-● Waiting for Printer
-
-Queue Position: 7
-Estimated Wait: 8 minutes
-
-Status: Queued
-
-When printing starts:
-
-"Your document is now being printed."
-
-When completed:
-
-"Printing completed. Please collect your document."
-
-==================================================
-12. ESTIMATED WAIT TIME
-
-Calculate an approximate wait time from queue position.
-
-Example:
-
-Queue position × configurable average print-job time.
-
-Admin should be able to configure:
-
-Average job processing time.
-
-The estimate is only informational.
-
-==================================================
-13. ADMIN DASHBOARD
-
-Create a clean desktop-friendly admin dashboard.
-
-Admin login page.
-
-Dashboard sections:
-
-A. Overview
-B. Print Queue
-C. Orders
-D. Pricing
-E. Printer
-F. Settings
-G. Logs
-
-==================================================
-14. ADMIN OVERVIEW
-
-Show:
-
-Today's Orders
-Today's Revenue
-Pending Jobs
-Completed Jobs
-Failed Jobs
-Printer Status
-
-Example:
-
-Orders Today: 124
-Revenue Today: ₹1,860
-Pending: 8
-Completed: 113
-Failed: 3
-
-==================================================
-15. ADMIN QUEUE PAGE
-
-Display live queue:
-
-Queue #
-Order ID
-Time
-Pages
-Copies
-Color
-Sides
-Amount
-Status
-
-Example:
-
-1 | SP-001 | 10:01 | 5 | 2 | B&W | Single | ₹20 | Completed
-2 | SP-002 | 10:03 | 12 | 1 | Color | Single | ₹120 | Printing
-3 | SP-003 | 10:04 | 8 | 1 | B&W | Double | ₹12 | Queued
-
-Admin should be able to:
-
-View job
-
-Retry failed job
-
-Cancel job where appropriate
-
-Pause printing
-
-Resume printing
-
-IMPORTANT:
-Admin must NOT normally reorder FIFO jobs.
-
-If an override is required, it must be explicitly logged.
-
-==================================================
-16. PRINTER MANAGEMENT
-
-The architecture must support connection to a physical printer.
-
-IMPORTANT REAL-WORLD REQUIREMENT:
-
-The web application itself cannot reliably send a direct print command to a normal USB/local printer from the student's phone.
-
-Therefore create a separate concept called:
-
-PRINT AGENT
-
-Architecture:
-
-Student Browser
-↓
-Supabase / Backend
-↓
-Print Queue
-↓
-Local Print Agent
-↓
-College PC
-↓
-Printer
-
-The Print Agent runs on the computer physically connected to the printer.
-
-The Print Agent should:
-
-Authenticate securely with the backend
-
-Poll or subscribe to pending print jobs
-
-Get the required print file securely
-
-Download the PDF
-
-Apply the selected print settings
-
-Send the job to the operating system's print spooler
-
-Report status back to backend
-
-Mark the job completed
-
-Retry failures according to configured rules
-
-For MVP, implement the print-agent integration as a separate Node.js service/script.
-
-Use clear interfaces so the print agent can later be packaged into a Windows application.
-
-==================================================
-17. PRINT AGENT MVP
-
-Create a folder/module:
-
-/print-agent
-
-The print agent should contain:
-
-configuration
-
-secure backend authentication
-
-queue polling/subscription
-
-PDF download
-
-print command execution
-
-status reporting
-
-retry handling
-
-logging
-
-Design it to support a Windows PC connected to the printer.
-
-The exact OS-level printing command can be abstracted behind a PrintAdapter interface.
-
-Example conceptual interface:
-
-printJob(file, settings)
-
-return:
-success / failure
-
-Do not tightly couple the entire application to one printer model.
-
-==================================================
-18. MULTI-PRINTER SUPPORT
-
-Even though MVP may use one printer, architect the database for multiple printers.
-
-Printer table:
-
-id
-name
-location
-status
-last_seen_at
-capabilities
-is_active
-
-Later, jobs can be routed to different printers.
-
-For MVP:
-Use one active printer.
-
-==================================================
-19. PRINTER FAILURE HANDLING
-
-Handle:
-
-Printer offline
-
-PC offline
-
-Paper unavailable
-
-Printer error
-
-Print command failure
-
-File download failure
-
-Network failure
-
-If printer is offline:
-
-Do NOT lose the order.
-
-Keep it in queue.
-
-Admin dashboard should show:
-
-"Printer Offline"
-
-When the printer returns:
-
-Resume processing automatically.
-
-==================================================
-20. PAYMENT FAILURE HANDLING
-
-Possible states:
-
-PAYMENT_PENDING
-PAID
-PAYMENT_FAILED
-PAYMENT_EXPIRED
-
-Do not print if payment is not verified.
-
-If payment succeeds but browser closes:
-
-Order must still be recognized as PAID through backend/webhook.
-
-==================================================
-21. DUPLICATE PAYMENT / DUPLICATE PRINT PROTECTION
-
-This is critical.
-
-One paid order should produce only one print job unless the admin explicitly retries a failed job.
-
-Use:
-
-unique payment IDs
-
-unique order IDs
-
-idempotency logic
-
-job status checks
-
-Never print the same successful job twice because of a refresh or duplicate webhook.
-
-==================================================
-22. ADMIN PRICING SYSTEM
-
-Create a pricing configuration page.
-
-Example:
-
-B&W:
-Single-side: ₹2/page
-Double-side: ₹3/sheet
-
-Color:
-Single-side: ₹10/page
-Double-side: ₹15/sheet
-
-Allow admin to edit prices.
-
-Show preview:
-
-"B&W Single-side = ₹2"
-
-Changes must be stored in database.
-
-Price calculations must use current active pricing.
-
-==================================================
-23. SETTINGS
-
-Admin should configure:
-
-Maximum PDF size
-Maximum pages
-Maximum copies
-Average print time
-File retention period
-Currency
-Pricing
-Store/stationery name
-
-==================================================
-24. UI / DESIGN
-
-Design should look like a real modern college self-service product.
-
-Use:
-
-clean
-
-minimal
-
-professional
-
-fast
-
-mobile-first
-
-Do not make it visually overloaded.
-
-Primary experience:
-Simple and very clear.
-
-Student homepage should have:
-
-Logo
-"SmartPrint"
-"Print your documents without waiting."
-
-Large button:
-
-START PRINTING
-
-Use clear progress indicators:
-
-Upload
-
-Settings
-
-Payment
-
-Queue
-
-Printing
-
-Completed
-
-==================================================
-25. STUDENT UI SCREENS
-
-Build these screens:
-
-Landing Page
-
-Upload Document
-
-Print Settings
-
-Price Summary
-
-Payment
-
-Payment Success
-
-Queue Tracking
-
-Printing Status
-
-Completed
-
-Failed / Retry
-
-==================================================
-26. ADMIN UI SCREENS
-
-Build:
-
-Admin Login
-
-Dashboard
-
-Queue
-
-Orders
-
-Order Details
-
-Pricing
-
-Printer Management
-
-Settings
-
-Activity Logs
-
-==================================================
-27. QR CODE
-
-The QR code should simply point to the public student printing page.
-
-Make it easy for admin to access the printing URL.
-
-Add a page:
-
-/admin/qr
-
-Display:
-
-QR code
-
-Printing URL
-
-Download QR code
-
-Print QR code
-
-==================================================
-28. ORDER DETAILS
-
-Each order should show:
-
-Order ID
-Document name
-Page count
-Copies
-Orientation
-Color mode
-Duplex
-Page range
-Amount
-Payment status
-Queue position
-Print status
-Created time
-Completed time
-
-==================================================
-29. LOGGING
-
-Create activity logs for important events:
-
-Order created
-File uploaded
-Payment initiated
-Payment successful
-Payment failed
-Added to queue
-Print started
-Print completed
-Print failed
-Print retried
-Order cancelled
-
-Admin should be able to inspect logs.
-
-==================================================
-30. ERROR HANDLING
-
-Every failure should give the user a meaningful message.
-
-Examples:
-
-"Only PDF files are supported."
-
-"Your file is larger than the allowed limit."
-
-"Payment could not be verified. Please try again."
-
-"Your document is safely saved in the queue."
-
-"Printer is temporarily unavailable. Your order has not been lost."
-
-Do not show technical stack traces to students.
-
-==================================================
-31. MOBILE RESPONSIVENESS
-
-This is mandatory.
-
-Student UI must work well on:
-
-Android phones
-
-iPhones
-
-tablets
-
-desktop
-
-Buttons should be large enough for mobile use.
-
-Upload should work from phone file picker.
-
-==================================================
-32. DATABASE SECURITY / ACCESS CONTROL
-
-Use Supabase Row Level Security.
-
-Students should NOT be able to access all orders.
-
-Admin should have full management privileges.
-
-Sensitive operations should happen through secure backend/server functions.
-
-==================================================
-33. DEVELOPMENT MODE
-
-Create a clear development mode.
-
-In development:
-
-Use test payment simulation
-
-Use mock printer / print agent
-
-Allow test orders
-
-Allow admin login
-
-Show debug information only in development
-
-Production mode:
-
-Real payment gateway
-
-Real print agent
-
-Real printer
-
-==================================================
-34. MOCK PRINT MODE
-
-VERY IMPORTANT FOR TESTING.
-
-Create:
-
-"Mock Printer"
-
-When enabled:
-
-Queued job
-→ Print Agent receives job
-→ waits a configurable few seconds
-→ reports PRINTING
-→ reports COMPLETED
-
-This allows the entire system to be tested without a physical printer.
-
-Admin should see:
-
-Printer Mode:
-MOCK / REAL
-
-==================================================
-35. API / BACKEND SERVICES
-
-Create clear backend functions/endpoints for:
-
-upload document
-
-create order
-
-calculate price
-
-create payment
-
-verify payment
-
-add queue job
-
-get queue status
-
-get order status
-
-claim next print job
-
-update print status
-
-retry failed job
-
-printer heartbeat
-
-admin pricing update
-
-Use secure server-side logic.
-
-==================================================
-36. QUEUE PROCESSING RULE
-
-Only one print job should be actively processed by a single printer at a time.
-
-Pseudo logic:
-
-Find oldest QUEUED paid job
-→ lock it
-→ mark PROCESSING
-→ send to printer
-→ mark PRINTING
-→ wait for result
-→ COMPLETED or FAILED
-
-Prevent two workers from processing the same job.
-
-Use database locking / atomic state transition.
-
-==================================================
-37. JOB RECOVERY
-
-If the Print Agent or PC restarts:
-
-It should reconnect.
-
-If a job was PROCESSING but no completion was recorded:
-
-The system should detect stale jobs.
-
-Admin should be able to retry safely.
-
-Do not create duplicate print jobs automatically without checking job state.
-
-==================================================
-38. PERFORMANCE
-
-The system should be lightweight.
-
-Avoid unnecessary libraries.
-
-Use lazy loading where useful.
-
-Do not process huge PDFs entirely in the browser when backend processing is more appropriate.
-
-==================================================
-39. LOW-COST REQUIREMENT
-
-This project is specifically for a college stationery.
-
-The solution should minimize cost.
-
-Do NOT require:
-
-expensive cloud infrastructure
-
-Raspberry Pi in MVP
-
-dedicated server
-
-complicated microservices
-
-Kubernetes
-
-paid analytics tools
-
-Use:
-
-Supabase free/low-cost tier where possible
-
-Existing college PC
-
-Existing printer
-
-QR code
-
-Simple Node.js print agent
-
-The existing PC should act as the local print controller.
-
-==================================================
-40. MVP BOUNDARY
-
-Must have:
-
-✓ PDF upload
-✓ PDF validation
-✓ Page count
-✓ Print settings
-✓ Dynamic pricing
-✓ Order creation
-✓ Payment-ready architecture
-✓ Development test payment
-✓ Real-payment integration structure
-✓ FIFO queue
-✓ Queue position
-✓ Estimated waiting time
-✓ Admin dashboard
-✓ Order management
-✓ Printer status
-✓ Mock printer
-✓ Real print-agent interface
-✓ Error handling
-✓ Secure file storage
-✓ Auto-delete policy
-✓ Logs
-
-Do NOT prioritize these for MVP:
-
-WhatsApp printing
-
-AI
-
-Student wallet
-
-College ERP integration
-
-OCR
-
-Multi-campus support
-
-Advanced analytics
-
-Keep those as future scope only.
-
-==================================================
-41. FUTURE FEATURES
-
-Architect the product so these can be added later:
-
-Multiple printers
-
-Multiple stationery locations
-
-Student login
-
-College ID login
-
-Wallet
-
-WhatsApp document submission
-
-Email printing
-
-Cloud printing
-
-Printer load balancing
-
-Advanced analytics
-
-Coupons
-
-Refund management
-
-Notifications
-
-SMS/email alerts
-
-==================================================
-42. ACCEPTANCE CRITERIA
-
-The MVP is considered successful when this complete test works:
-
-Student scans QR.
-
-Student uploads a valid PDF.
-
-Page count is detected.
-
-Student selects:
-
-B&W
-
-Portrait
-
-Single-sided
-
-Copies
-
-System calculates correct price.
-
-Student completes development/test payment.
-
-Order becomes PAID.
-
-Order enters FIFO queue.
-
-Queue number is assigned.
-
-Student sees queue position.
-
-Mock/real print agent receives the oldest job.
-
-Job moves to PRINTING.
-
-Job moves to COMPLETED.
-
-Student sees completed status.
-
-Admin sees the order in dashboard.
-
-PDF is removed according to retention policy.
-
-FIFO test:
-
-Create 5 orders:
-
-A
-B
-C
-D
-E
-
-System MUST process:
-
-A → B → C → D → E
-
-Failure test:
-
-If B fails:
-
-A → B failed → retry B
-
-C must not print before B unless admin explicitly changes policy.
-
-Payment test:
-
-If payment fails:
-
-Order MUST NOT enter print queue.
-
-Duplicate webhook test:
-
-Two success callbacks for the same payment MUST NOT create two print jobs.
-
-Printer offline test:
-
-Job stays QUEUED.
-No job is lost.
-When printer reconnects, queue resumes.
-
-==================================================
-43. IMPORTANT IMPLEMENTATION INSTRUCTION
-
-Build this incrementally but deliver a coherent working application.
-
-Start with:
-
-Database schema
-
-Authentication
-
-Student print flow
-
-Pricing engine
-
-Order system
-
-FIFO queue
-
-Admin dashboard
-
-Mock print agent
-
-Real print-agent integration interface
-
-Payment integration
-
-Do not leave important screens as placeholders.
-
-Do not use fake hardcoded orders in the final UI.
-
-Use real database-backed data.
-
-Where external credentials are required, create the integration correctly and provide a clear configuration area / environment variable structure.
-
-==================================================
-44. PROJECT STRUCTURE
-
-Use a clean maintainable structure similar to:
-
-/src
-/components
-/pages
-/hooks
-/lib
-/services
-/types
-
-/backend or server functions
-
-/print-agent
-
-/database or migrations
-
-Clearly separate:
-
-UI
-
-business logic
-
-database
-
-payment
-
-queue
-
-printer integration
-
-==================================================
-45. FINAL UX TARGET
-
-The student experience should feel like:
-
-SCAN QR
-↓
-UPLOAD PDF
-↓
-CHOOSE SETTINGS
-↓
-SEE PRICE
-↓
-PAY
-↓
-GET QUEUE NUMBER
-↓
-WATCH STATUS
-↓
-COLLECT PRINT
-
-The admin experience should feel like:
-
-LOGIN
-↓
-SEE QUEUE
-↓
-SEE PRINTER
-↓
-SEE ORDERS
-↓
-SEE REVENUE
-↓
-MANAGE PRICING
-↓
-HANDLE ERRORS
-
-Build the application with production-quality UX, proper validation, secure backend logic, clean database design, and a realistic local printer integration architecture.
-
-The final result should be a fully functional college stationery self-service printing MVP, not just a visual prototype.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://smart-stationery-print.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/bb2c6618-0893-4180-bfbe-bcb2608adc4d).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```text
+Student → WhatsApp/Email → Staff finds file → Changes settings → Prints → Student collects
 ```
+
+**SmartPrint way**
+
+```text
+Student → Scan QR → Upload PDF → Choose options → Pay → FIFO queue → Auto-print → Collect
+```
+
+The stationery staff only refill paper and hand over prints. Everything else is automatic.
+
+---
+
+## ✨ Features
+
+### For students (mobile-first, no sign-up needed)
+- 📱 Open by scanning the counter QR code — works on any phone browser
+- 📄 PDF upload with instant checks: PDF only, size limit, page limit, empty/corrupted file detection
+- 🔢 Automatic page count
+- ⚙️ Print options: Portrait/Landscape, Black & White/Colour, Single/Double-sided, Copies, Page range (e.g. `1-5, 8, 10-12`)
+- 💰 Live price that updates as options change (calculated on the server, never trusted from the phone)
+- 💳 Payment step (test payment in development, Razorpay-ready structure for production)
+- 🎫 Order number, queue position and estimated wait time after payment
+- 🔄 Live tracking page (`/t/<token>`) — Queued → Printing → Completed
+
+### For admin / stationery staff
+- 🔐 Secure email + password login with roles (admin / operator)
+- 📊 Overview: today's orders, revenue, pending / completed / failed jobs, printer status
+- 📋 Live FIFO queue with **Pause / Resume**, **Retry** failed jobs, **Cancel** jobs
+- 🧾 Order history with full details for each order
+- 💲 Editable pricing (B&W / Colour × Single / Double)
+- 🖨️ Printer page: online/offline, last seen, last error, **Mock ↔ Real** mode switch
+- 🔳 Downloadable counter QR code
+- ⚙️ Settings: store name, currency, max file size, max pages, max copies, average print time, file retention hours, payment mode
+- 📜 Activity logs (every payment, print, retry, cancel, file deletion)
+
+### Automation & reliability
+- 🧮 Strict FIFO — the database hands out the oldest paid job with a row lock, so two printers/agents can never grab the same job
+- 🔁 Automatic retries on print failure, then marked FAILED for staff to retry
+- 📴 Printer offline? Jobs wait safely in the queue and resume when the agent reconnects
+- 🧹 Uploaded PDFs are deleted automatically after the retention window (privacy + storage cost)
+- 🧪 Mock printer mode to test the whole flow without paper
+
+### Design
+- 🌌 Animated, realistic 3D printer on the home page (auto-disabled for users who prefer reduced motion)
+- 🏫 Galgotia logo at the top-right of every page, with the college name beneath it
+
+---
+
+## 🏗️ How it works (architecture)
+
+A normal website **cannot** send a print command to a USB printer from a student's phone.
+So SmartPrint is split into two parts: the **web app in the cloud** and a small **print agent** on the PC that is physically connected to the printer.
+
+```text
+ ┌──────────────────┐        ┌─────────────────────────────┐
+ │ Student's phone  │  HTTPS │  SmartPrint web app (cloud) │
+ │ scan QR, upload, ├───────►│  • validation & pricing     │
+ │ pay, track       │        │  • orders, payments         │
+ └──────────────────┘        │  • FIFO print queue         │
+                             │  • private PDF storage      │
+ ┌──────────────────┐        │  • admin dashboard          │
+ │ Admin (any       ├───────►│                             │
+ │ browser)         │        └──────────────┬──────────────┘
+ └──────────────────┘                       │  every 4 s:
+                                            │  heartbeat → claim job →
+                                            │  download PDF → report status
+                             ┌──────────────▼──────────────┐
+                             │ Counter PC / laptop         │
+                             │ print-agent (Node.js)       │
+                             │ + SumatraPDF (Windows)      │
+                             │   or CUPS (Linux/macOS)     │
+                             └──────────────┬──────────────┘
+                                             │ USB / Wi-Fi / LAN
+                                     ┌──────▼──────┐
+                                     │   Printer   │
+                                     └─────────────┘
+```
+
+The agent only makes **outgoing** HTTPS requests, so it works behind any college Wi-Fi/router — no port forwarding, no static IP.
+
+---
+
+## 🧰 Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 19, TypeScript, TanStack Start / Router, Tailwind CSS v4, shadcn/ui |
+| 3D | three.js, @react-three/fiber, @react-three/drei |
+| Data fetching | TanStack Query |
+| Backend | TanStack Start server functions + server routes (runs on edge workers) |
+| Database / Auth / Storage | Lovable Cloud (managed PostgreSQL, Auth, private file Storage) |
+| PDF processing | pdf-lib (page counting, corruption checks) |
+| Validation | zod |
+| Print agent | Node.js 20+, SumatraPDF (Windows) / `lp` CUPS (Linux & macOS) |
+| Build tool | Vite 7 |
+
+---
+
+## 📁 Project structure
+
+```text
+.
+├── src/
+│   ├── routes/
+│   │   ├── index.tsx                  # Home page (3D hero, pricing, Start Printing)
+│   │   ├── print.tsx                  # Student flow: upload → options → price → pay
+│   │   ├── t.$token.tsx               # Student order tracking page
+│   │   ├── auth.tsx                   # Admin sign in / sign up
+│   │   ├── __root.tsx                 # App shell, branding (logo + credits)
+│   │   ├── _authenticated/            # Login-protected admin area
+│   │   │   ├── admin.tsx              # Admin layout + sidebar
+│   │   │   ├── admin.index.tsx        # Overview
+│   │   │   ├── admin.queue.tsx        # Live FIFO queue
+│   │   │   ├── admin.orders.*.tsx     # Orders list & detail
+│   │   │   ├── admin.pricing.tsx      # Pricing editor
+│   │   │   ├── admin.printer.tsx      # Printer status & Mock/Real switch
+│   │   │   ├── admin.qr.tsx           # Counter QR code
+│   │   │   ├── admin.settings.tsx     # Station settings
+│   │   │   └── admin.logs.tsx         # Activity logs
+│   │   └── api/public/agent/          # Print-agent HTTP endpoints
+│   │       ├── heartbeat.ts
+│   │       ├── claim.ts
+│   │       └── status.ts
+│   ├── lib/
+│   │   ├── printing.ts                # Shared pricing + page-range rules
+│   │   ├── print.functions.ts         # Student server functions
+│   │   ├── admin.functions.ts         # Admin server functions
+│   │   ├── agent.server.ts            # Agent token check
+│   │   └── settings.server.ts         # Settings loader + activity logging
+│   └── components/three/              # 3D printer scene
+├── print-agent/                       # Runs on the PC connected to the printer
+│   ├── index.js                       # Main loop
+│   ├── adapters.js                    # Mock / Windows SumatraPDF / CUPS printing
+│   ├── config.js                      # Environment variables
+│   ├── logger.js                      # Writes print-agent.log
+│   └── .env.example
+└── supabase/migrations/               # Database schema, FIFO & payment functions
+```
+
+---
+
+## 👩‍🎓 Student guide — how to print
+
+1. **Scan** the SmartPrint QR code at the stationery counter (or open the website).
+2. Tap **Start Printing**.
+3. **Upload your PDF.** You'll see the file name and page count. Use *Remove* to pick another file.
+4. **Choose options**
+   - Orientation: Portrait / Landscape
+   - Colour: Black & White / Colour
+   - Sides: Single / Double-sided
+   - Copies: 1 up to the shop's limit
+   - Pages: All, or a custom range like `1-5, 8, 10-12`
+5. Check the **live price** and order summary.
+6. Tap **Proceed to Payment** and pay.
+7. You get an **order number**, **queue position** and **estimated wait**. Keep the tracking page open (or bookmark it).
+8. When it says **"Printing completed. Please collect your document."**, collect your pages at the counter.
+
+> If something goes wrong (e.g. paper jam), the order shows **Failed** and staff can re-print it — you don't pay again.
+
+---
+
+## 🛠️ Admin guide — login & dashboard
+
+### 1. Create the admin account
+1. Open **`/auth`** (or click **Admin login** on the home page).
+2. Choose **Sign up**, enter email + password.
+3. Open the **confirmation email** and click the link. *(Login is blocked with "Email not confirmed" until you do this.)*
+4. Sign in at `/auth`.
+
+### 2. First-time setup (only once per station)
+- If no admin exists yet, the first signed-in user sees **"Set up this print station"** → click **Claim admin role**.
+- After an admin exists, new accounts see **"No access"** until an admin role is granted to them in the database (`user_roles` table, role `admin` or `operator`).
+
+### 3. Daily use
+
+| Page | What you do there |
+| --- | --- |
+| **Overview** | Today's orders, revenue, pending / completed / failed counts, printer status |
+| **Queue** | Watch jobs print in FIFO order. **Pause** (e.g. refilling paper) / **Resume**. **Retry** failed jobs. **Cancel** a job |
+| **Orders** | Search past orders and open full details + payment + logs |
+| **Pricing** | Change per-page price for B&W/Colour × Single/Double |
+| **Printer** | See Online/Offline, last seen, last error. Switch **Mock printer (testing)** ↔ **Real printer** |
+| **QR code** | Download and print the QR poster for the counter |
+| **Settings** | Store name, currency, max PDF size, max pages, max copies, average job time, delete-files-after hours, payment mode |
+| **Logs** | Audit trail of everything that happened |
+
+> FIFO order cannot be rearranged by staff — that keeps the queue fair.
+
+---
+
+## 🔌 Connecting a real printer from a laptop / counter PC
+
+Any Windows laptop/PC (or a Linux/macOS machine) that can print to the printer can act as the **print station**.
+It just needs internet and the `print-agent` folder from this repository.
+
+### What you need
+- A laptop/PC that stays **on** during shop hours
+- The printer installed on that laptop (test page prints fine from Windows)
+- Internet connection
+- **Node.js 20 or newer** → https://nodejs.org (LTS)
+- **SumatraPDF** (Windows only, free) → https://www.sumatrapdfreader.org
+- The **`PRINT_AGENT_TOKEN`** value (get it from the project owner — it is stored as a secret in the app's backend; never commit it to GitHub)
+
+### Step 1 — Install the printer on the laptop
+1. Connect the printer (USB, Wi-Fi or LAN).
+2. Windows → **Settings → Bluetooth & devices → Printers & scanners** → make sure it is listed.
+3. Print a **test page**.
+4. Note the **exact printer name** shown there (e.g. `HP LaserJet M1136 MFP`), or set it as the **default printer**.
+
+### Step 2 — Install Node.js and SumatraPDF
+1. Install Node.js LTS (tick "Add to PATH").
+2. Open **Command Prompt** and check:
+   ```bat
+   node -v
+   ```
+   It should print `v20.x` or higher.
+3. Install SumatraPDF using the default location: `C:\Program Files\SumatraPDF\SumatraPDF.exe`.
+
+### Step 3 — Get the print agent
+**Option A (Git):**
+```bat
+git clone <your-github-repo-url> C:\smartprint
+cd C:\smartprint\print-agent
+```
+**Option B (ZIP):** On GitHub click **Code → Download ZIP**, extract it, and copy only the `print-agent` folder to `C:\smartprint\print-agent`.
+
+> The agent has **no npm dependencies** — no `npm install` needed.
+
+### Step 4 — Create the `.env` file
+Inside `C:\smartprint\print-agent`, copy `.env.example` to `.env` and fill it in:
+
+```env
+SMARTPRINT_URL=https://smart-stationery-print.lovable.app
+PRINT_AGENT_TOKEN=paste-the-secret-token-here
+POLL_INTERVAL_MS=4000
+PRINTER_NAME=
+SUMATRA_PATH=C:/Program Files/SumatraPDF/SumatraPDF.exe
+MOCK_PRINT_SECONDS=6
+MAX_ATTEMPTS=2
+```
+
+| Variable | Meaning |
+| --- | --- |
+| `SMARTPRINT_URL` | Website address, **no trailing slash**. Use the live URL above |
+| `PRINT_AGENT_TOKEN` | Secret shared with the backend. Must match exactly |
+| `POLL_INTERVAL_MS` | How often the agent checks for jobs (ms) |
+| `PRINTER_NAME` | Exact Windows printer name. **Leave empty** to use the default printer |
+| `SUMATRA_PATH` | Path to SumatraPDF.exe (use forward slashes) |
+| `MOCK_PRINT_SECONDS` | Fake print time in Mock mode |
+| `MAX_ATTEMPTS` | Print attempts per job before it is marked FAILED |
+| `AGENT_LOG_FILE` | *(optional)* Log file path, default `print-agent.log` |
+
+### Step 5 — Start the agent
+```bat
+cd C:\smartprint\print-agent
+node --env-file=.env index.js
+```
+You should see:
+```text
+[2026-…] SmartPrint agent started against https://smart-stationery-print.lovable.app
+```
+> `--env-file` needs Node 20.6+. On older Node, set the variables in the terminal first
+> (PowerShell: `$env:PRINT_AGENT_TOKEN="..."; $env:SMARTPRINT_URL="..."; node index.js`).
+
+### Step 6 — Test in Mock mode first
+1. Log in as admin → **Printer** page → it should show **Online** within a few seconds.
+2. Keep **Mock printer (testing)** selected.
+3. On your phone, place a test order and pay with the test payment.
+4. The agent log shows `Claimed SP-…` then `Completed SP-…`; the student page turns **Completed**. No paper is used.
+
+### Step 7 — Switch to real printing
+1. Admin → **Printer** → click **Real printer**.
+2. Place another test order → the PDF prints on the real printer with the chosen orientation, colour, sides, copies and page range.
+
+### Step 8 — Auto-start when the laptop boots (recommended)
+Use **NSSM** (https://nssm.cc) to run the agent as a Windows service:
+```bat
+nssm install SmartPrintAgent "C:\Program Files\nodejs\node.exe" "--env-file=C:\smartprint\print-agent\.env" "C:\smartprint\print-agent\index.js"
+nssm set SmartPrintAgent AppDirectory C:\smartprint\print-agent
+nssm start SmartPrintAgent
+```
+Also set Windows **Power & sleep → Never sleep** while plugged in.
+
+### Linux / macOS
+Install the printer in CUPS (`lpstat -p` should list it), then:
+```bash
+cd print-agent
+node --env-file=.env index.js
+```
+The agent automatically uses the `lp` command instead of SumatraPDF.
+
+### Stopping
+Press **Ctrl + C**. The agent tells the server the printer is **Offline** before exiting. Queued jobs wait and continue next time it starts.
+
+---
+
+## 💲 Pricing rules
+
+Prices live in the database and are editable from **Admin → Pricing**. Default prices:
+
+| | Single-sided (per page) | Double-sided (per sheet) |
+| --- | --- | --- |
+| **Black & White** | ₹2 | ₹3 |
+| **Colour** | ₹10 | ₹15 |
+
+**Formula**
+```text
+pages      = number of pages selected (All or custom range)
+units      = pages                (single-sided)
+           = ceil(pages / 2)      (double-sided, billed per sheet)
+total      = units × copies × price for (colour, sides)
+```
+Example: 10 pages, B&W, single-sided, 2 copies → 10 × 2 × ₹2 = **₹40**.
+
+The phone shows a preview, but the **server recalculates** the price before creating the order and before payment.
+
+### Default limits (Admin → Settings)
+| Setting | Default |
+| --- | --- |
+| Max PDF size | 20 MB |
+| Max pages per document | 200 |
+| Max copies | 20 |
+| Average time per job (for ETA) | 60 s |
+| Delete files after | 6 hours |
+| Printer mode | MOCK |
+| Payment mode | DEV (test payment) |
+
+---
+
+## 🔄 Order & queue lifecycle
+
+```text
+DRAFT → PAYMENT_PENDING → PAID → QUEUED → PROCESSING → PRINTING → COMPLETED
+                │                                          │
+                └→ PAYMENT_FAILED / PAYMENT_EXPIRED        └→ FAILED → (admin Retry) → QUEUED
+                                         any unprinted job → CANCELLED (admin)
+```
+
+- **Queue number** is assigned by the database at the moment payment is confirmed — never from the phone's clock.
+- **Estimated wait** = jobs ahead × average job time.
+- **Duplicate payment protection:** an order can be confirmed paid only once; a repeated payment confirmation is ignored.
+
+---
+
+## 📡 Print agent API reference
+
+All endpoints are `POST`, JSON, and require the header:
+```text
+Authorization: Bearer <PRINT_AGENT_TOKEN>
+```
+Wrong or missing token → `401 Unauthorized`.
+
+| Endpoint | Request body | Response |
+| --- | --- | --- |
+| `/api/public/agent/heartbeat` | `{ "printerName"?: string, "status"?: "ONLINE"\|"OFFLINE"\|"ERROR"\|"PAUSED", "error"?: string }` | `{ printerId, mode: "MOCK"\|"REAL", queuePaused, retentionHours }` |
+| `/api/public/agent/claim` | `{ "printerId"?: string }` | `{ job: null }` or `{ job: { queueId, orderId, orderNumber, downloadUrl, settings: { orientation, colorMode, duplex, copies, pageRange } } }` |
+| `/api/public/agent/status` | `{ "queueId": string, "status": "PRINTING"\|"COMPLETED"\|"FAILED", "error"?: string }` | `{ ok: true }` |
+
+- `downloadUrl` is a **signed link valid for 5 minutes** — download it with a normal `GET`.
+- The printer counts as **Online** while heartbeats keep arriving.
+- After a `COMPLETED` report, the server also deletes PDFs older than the retention window.
+
+Quick test from any terminal:
+```bash
+curl -X POST https://smart-stationery-print.lovable.app/api/public/agent/heartbeat \
+  -H "Authorization: Bearer YOUR_TOKEN" -H "Content-Type: application/json" \
+  -d '{"status":"ONLINE"}'
+```
+
+---
+
+## 🗄️ Database overview
+
+| Table | Purpose |
+| --- | --- |
+| `user_roles` | Staff roles (`admin`, `operator`) |
+| `system_settings` | Key/value station settings |
+| `pricing_config` | Price per page/sheet for each colour × sides combination |
+| `printers` | Printer name, location, status, mode, last seen, last error |
+| `print_orders` | Order number, status, amount, timestamps, retry count, tracking token |
+| `print_settings` | Orientation, colour, duplex, copies, page range, page count per order |
+| `print_files` | Private storage path, size, deletion time |
+| `payments` | Provider, provider payment ID, amount, status, payload |
+| `print_queue` | Queue number, status, processing timestamps |
+| `activity_logs` | Audit trail |
+
+Key database functions:
+- `confirm_payment_and_enqueue` — marks paid once and assigns the next queue number atomically
+- `claim_next_job` — gives the oldest queued job to the agent with a row lock (strict FIFO, no double printing)
+- `report_job_status` — moves jobs to PRINTING / COMPLETED / FAILED
+- `queue_position` — position used for the student's ETA
+- `is_staff` / `has_role` — role checks for security policies
+
+PDFs are stored in a **private** storage bucket `print-documents` (no public URLs, no listing).
+
+---
+
+## 🔒 Security & privacy
+
+- Price, payment status, queue position and order status are **always decided on the server**
+- PDF type, size, page count and corruption are checked on the server, not just in the browser
+- PDFs are private; only short-lived signed links are ever created
+- Row-level security on every table; privileged database functions cannot be called by the public
+- Admin pages require login **and** a staff role
+- Print agent endpoints require a secret token, compared in constant time
+- Files are auto-deleted after the retention window
+- Secrets (agent token, payment keys) are never in the frontend or in this repository
+
+---
+
+## 💻 Running the web app locally (developers)
+
+```bash
+git clone <your-github-repo-url>
+cd <repo>
+bun install        # or npm install
+bun run dev        # http://localhost:8080
+```
+
+The app needs these variables in `.env` (they are filled automatically on Lovable):
+```env
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_PUBLISHABLE_KEY=...
+VITE_SUPABASE_PROJECT_ID=...
+```
+Server-only secrets (set in the backend, never in Git): `PRINT_AGENT_TOKEN`.
+
+Other scripts:
+```bash
+bun run build      # production build
+bun run lint       # ESLint
+bun run format     # Prettier
+```
+
+To point a print agent at your local server, use `SMARTPRINT_URL=http://localhost:8080` with the same token.
+
+---
+
+## 🧯 Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| **"Email not confirmed"** at admin login | Click the link in the confirmation email (check spam). An existing admin can also confirm the account from the backend |
+| Signed in but see **"No access"** | Your account has no staff role. Ask an admin to add you to `user_roles` |
+| Agent says `PRINT_AGENT_TOKEN is not set` | `.env` wasn't loaded — run `node --env-file=.env index.js` from inside the `print-agent` folder |
+| `heartbeat failed: 401` | Token is wrong / has extra spaces. Copy it again exactly |
+| `heartbeat failed: 404 No active printer configured` | No active printer row in the database — add one in `printers` with `is_active = true` |
+| `fetch failed` / network errors | Check internet, and that `SMARTPRINT_URL` has `https://` and **no trailing slash** |
+| Printer shows **Offline** in admin | The agent isn't running, the laptop is asleep, or it lost internet |
+| Job goes **Failed** in Real mode | Check `SUMATRA_PATH`, the exact `PRINTER_NAME`, paper/toner, and `print-agent.log` |
+| Prints colour when B&W chosen (or vice-versa) | Some printer drivers ignore the colour flag — set the driver's default to Grayscale in Windows printer preferences |
+| Jobs don't move at all | Queue may be **Paused** — Admin → Queue → Resume |
+| Want to test without paper | Admin → Printer → **Mock printer (testing)** |
+
+---
+
+## 🗺️ Roadmap / known limitations
+
+- [ ] **Live Razorpay payments** — payment mode, payments table and verification flow are ready; Razorpay keys and webhook verification still need to be connected. Until then use **DEV** test payments.
+- [ ] Scheduled clean-up for abandoned uploads and cancelled orders (currently clean-up runs after each completed job)
+- [ ] Multiple printers / load balancing (schema supports printers; the agent currently uses the first active printer)
+- [ ] SMS / WhatsApp notification when the print is ready
+
+---
+
+## 🙏 Credits
+
+- **Made by:** ARYAN SINGH CHAUHAN
+- **Institution:** Galgotia College of Technology and Engineering
+- Built with [Lovable](https://lovable.dev)
+
+> ⚠️ Never commit `.env` files or the `PRINT_AGENT_TOKEN` to GitHub.
